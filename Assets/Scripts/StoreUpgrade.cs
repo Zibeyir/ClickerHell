@@ -13,45 +13,43 @@ public class StoreUpgrade : MonoBehaviour
 
     [Header("Generator values")]
     public string upgradeName;
-    public int startPrice = 15;
-    public float upgradePriceMultiplier;
-    public float cookiesPerUpgrade = 0.1f;
+    [HideInInspector] public int startPrice;
+    [HideInInspector] public float upgradePriceMultiplier;
+    [HideInInspector] public float cookiesPerUpgrade;
 
     [Header("Managers")]
     public GameManager gameManager;
 
     int level = 0;
 
-    private void Start() {
-        UpdateUI();
-    }
-
-    public void ClickAction() {
+    public void ClickAction()
+    {
         int price = CalculatePrice();
-        bool purchaseSuccess = gameManager.PurchaseAction(price);
-        if (purchaseSuccess) {
+        if (gameManager.PurchaseAction(price))
+        {
             level++;
             UpdateUI();
         }
     }
 
-    public void UpdateUI() {
+    public void UpdateUI()
+    {
         priceText.text = CalculatePrice().ToString();
-        incomeInfoText.text = level.ToString() + " x " + cookiesPerUpgrade + "/s";
-        // 5 x 0.5/s
-        bool canAfford = gameManager.count >= CalculatePrice();
-        button.interactable = canAfford;
+        incomeInfoText.text = level + " x " + cookiesPerUpgrade.ToString("F1") + "/s";
+        button.interactable = gameManager.count >= CalculatePrice();
 
         bool isPurchased = level > 0;
         characterImage.color = isPurchased ? Color.white : Color.black;
         upgradeNameText.text = isPurchased ? upgradeName : "???";
     }
 
-    int CalculatePrice() {
-        int price = Mathf.RoundToInt(startPrice * Mathf.Pow(upgradePriceMultiplier, level));
-        return price;
+    public int CalculatePrice()
+    {
+        return Mathf.RoundToInt(startPrice * Mathf.Pow(upgradePriceMultiplier, level));
     }
-    public float CalculateIncomePerSecond() {
+
+    public float CalculateIncomePerSecond()
+    {
         return cookiesPerUpgrade * level;
     }
 }
