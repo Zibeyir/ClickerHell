@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9cfebdebf096bb4e8b7e24d5a177563, type: 3}
+  m_Name: New Game Config
+  m_EditorClassIdentifier: Assembly-CSharp::GameConfig
+  baseGold: 1
+  baseEnergy: 1
+  soldiers:
+  - {fileID: 11400000, guid: 23207dd4b2279124fa466aa39d70ee5d, type: 2}
+  - {fileID: 11400000, guid: 341561d4e61c17747906c41929db166b, type: 2}
+  - {fileID: 11400000, guid: ffd394e79d0402f41a0b10cee8059ddb, type: 2}
+  - {fileID: 11400000, guid: a93e9853ebc48d94f85d6d0549082b30, type: 2}
+  - {fileID: 11400000, guid: ac308dda2dd9f6e42b218324cf521710, type: 2}
+  upgrades:
+  - {fileID: 11400000, guid: b070ed7c38d15b341810adf79772c5f3, type: 2}
+  - {fileID: 11400000, guid: 2e0c875f7d9b0214f9f24de866d3f283, type: 2}
+  - {fileID: 11400000, guid: 217c5f9e34248894b9a184335b6c29bf, type: 2}
+  territoryNames:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a3d6c6a3a3a6364d8d88c2be0bfdc77, type: 3}
+  m_Name: New Soldier Def 3
+  m_EditorClassIdentifier: Assembly-CSharp::SoldierDef
+  soldierName: 
+  icon: {fileID: 0}
+  baseClicks: 10
+  power: 1
+  startsUnlocked: 0
+  index: 0
