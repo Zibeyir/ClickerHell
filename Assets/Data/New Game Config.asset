@@ -28,12 +28,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b070ed7c38d15b341810adf79772c5f3, type: 2}
   - {fileID: 11400000, guid: 2e0c875f7d9b0214f9f24de866d3f283, type: 2}
   - {fileID: 11400000, guid: 217c5f9e34248894b9a184335b6c29bf, type: 2}
-  - {fileID: 11400000, guid: e6e554b91c4ec77478d7278d96f655c0, type: 2}
-  - {fileID: 11400000, guid: 4dfb8b6f91859af4cbccc4797a5a209d, type: 2}
-  - {fileID: 11400000, guid: 1d333b6e993d53f4ea774e44e69a4d4d, type: 2}
-  - {fileID: 11400000, guid: 00b30250e365122408a2e41358311e6d, type: 2}
-  territoryBasePower: 100
-  territoryGrowth: 1.6
+  generators:
+  - {fileID: 11400000, guid: 6464b0daad24741478d6eac20d13cf3f, type: 2}
+  - {fileID: 11400000, guid: e9b0bdc26df9d084a8fc0ee5afbc65e6, type: 2}
+  - {fileID: 11400000, guid: be45d69267f92544e8503dae9a5f8a49, type: 2}
+  - {fileID: 11400000, guid: 447f6fde1bf54854891299a3b958c8ec, type: 2}
+  territoryBasePower: 120
+  territoryGrowth: 1.65
   territoryNames:
   - 1
   - 2
@@ -45,3 +46,11 @@ MonoBehaviour:
   - 5
   - 5
   - 5
+  generatorTiers: 6
+  generatorNames: []
+  genTierBaseCost: 30
+  genTierCostGrowth: 5
+  genBuyGrowth: 1.15
+  genTierBaseRate: 0.5
+  genTierRateGrowth: 3.5
+  genPerUnitRateGrowth: 1
