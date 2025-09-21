@@ -19,6 +19,7 @@ public class EvolutionClickerManager : MonoBehaviour
     public UpgradeRowUI upgradeRowPrefab;
     public Transform upgradeListParent;   // Left panel content
     public TerritoryRowUI territoryRowPrefab;
+    public TerritoryRowUI territoryareas;
     public Transform territoryListParent; // Bottom content
 
     [Header("Top/Bottom UI")]
@@ -333,9 +334,9 @@ public class EvolutionClickerManager : MonoBehaviour
     void RefreshAllUI()
     {
         // Top bars
-        goldTxt.text = gold.ToString();
-        energyTxt.text = energy.ToString();
-        totalPowerTxt.text = ComputeTotalPower().ToString();
+        goldTxt.text = "Gold "+gold.ToString();
+        energyTxt.text = "Energy "+energy.ToString();
+        totalPowerTxt.text = "Total power "+ComputeTotalPower().ToString();
 
         // Upgrades (left)
         foreach (Transform c in upgradeListParent)

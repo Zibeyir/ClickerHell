@@ -14,7 +14,8 @@ public class SoldierRowUI : MonoBehaviour
     public Button unlockBtn;
     public TextMeshProUGUI unlockPriceTxt;
 
-    [HideInInspector] public int soldierIndex;
+    public int soldierIndex;
+    public float Power01 => progressBar.value;
 
     public void SetLocked(int cost)
     {
