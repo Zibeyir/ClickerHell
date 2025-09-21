@@ -12,6 +12,9 @@ public class GameConfig : ScriptableObject
     public List<SoldierDef> soldiers;   // Ordered by evolution path index
     public List<UpgradeDef> upgrades;   // Left panel: Gold, Energy. Top-left: ClickPower
 
+    [Header("Territory Scaling")]
+    public int territoryBasePower = 100; // TerritoryBasePower
+    public float territoryGrowth = 1.60f; // TerritoryPowerFactor
     [Header("Territories (names only; power computed)")]
     public List<string> territoryNames; // Stone Age → ... → Galactic
 }

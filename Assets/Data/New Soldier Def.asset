@@ -16,5 +16,5 @@ MonoBehaviour:
   icon: {fileID: 0}
   baseClicks: 10
   power: 1
-  startsUnlocked: 0
+  startsUnlocked: 1
   index: 0

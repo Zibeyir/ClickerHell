@@ -32,14 +32,14 @@ public class EvolutionClickerManager : MonoBehaviour
     public Sprite[] clickStageSprites;    // stone → sword → gun → laser → energy blade
 
     // ===== Runtime State =====
-    int gold;
-    int energy;
+    float gold;
+    float energy;
     int clickMultiplier = 1; // x1 by default, buffs can change this via public API if you add boosts
 
     // Upgrades
-    int goldUpgradeLevel;    // affects Gold += 1 * (1.15^level) * ClickMultiplier
-    int energyUpgradeLevel;  // affects Energy += 1 * (1.10^level) * ClickMultiplier
-    int clickPowerLevel;     // ClickValue = 1 + level
+    public int goldUpgradeLevel;    // affects Gold += 1 * (1.15^level) * ClickMultiplier
+    public int energyUpgradeLevel;  // affects Energy += 1 * (1.10^level) * ClickMultiplier
+    public int clickPowerLevel;     // ClickValue = 1 + level
 
     // Soldiers
     class SoldierRuntime
@@ -100,7 +100,7 @@ public class EvolutionClickerManager : MonoBehaviour
         territories.Clear();
         for (int i = 0; i < config.territoryNames.Count; i++)
         {
-            int req = Mathf.RoundToInt(100f * Mathf.Pow(1.25f, i));
+            int req = Mathf.RoundToInt(config.territoryBasePower*Mathf.Pow(config.territoryGrowth,i));
             territories.Add(new TerritoryRuntime
             {
                 name = config.territoryNames[i],
@@ -158,6 +158,7 @@ public class EvolutionClickerManager : MonoBehaviour
     float GoldGainPerClick()
     {
         double mult = Math.Pow(1.15, goldUpgradeLevel);
+        Debug.Log($"GoldGainPerClick: base {(float)(config.baseGold * mult * clickMultiplier)} * mult {mult} * clickMult {clickMultiplier}");
         return (float)(config.baseGold * mult * clickMultiplier);
     }
 
@@ -167,19 +168,14 @@ public class EvolutionClickerManager : MonoBehaviour
         return (float)(config.baseEnergy * mult * clickMultiplier);
     }
 
-    int RequiredClicksFor(int soldierIndex)
-    {
-        var def = config.soldiers[soldierIndex];
-        double mult = Math.Pow(0.95, soldiers[soldierIndex].upgradeLevel);
-        double req = def.baseClicks * mult;
-        return Mathf.Max(1, Mathf.RoundToInt((float)req));
-    }
+
 
     public void HandleClick()
     {
+        int virtualClicks = 1 + clickPowerLevel;
         // 1) Resources
-        gold += Mathf.RoundToInt(GoldGainPerClick());
-        energy += Mathf.RoundToInt(EnergyGainPerClick());
+        gold += Mathf.RoundToInt(GoldGainPerClick()* virtualClicks);
+        energy += Mathf.RoundToInt(EnergyGainPerClick()* virtualClicks);
 
         // 2) Soldier progresses
         for (int i = 0; i < soldiers.Count; i++)
@@ -202,7 +198,20 @@ public class EvolutionClickerManager : MonoBehaviour
         RefreshAllUI();
         Save();
     }
-
+    //int RequiredClicksFor(int soldierIndex)
+    //{
+    //    var def = config.soldiers[soldierIndex];
+    //    double mult = Math.Pow(0.95, soldiers[soldierIndex].upgradeLevel);
+    //    double req = def.baseClicks * mult;
+    //    return Mathf.Max(1, Mathf.RoundToInt((float)req));
+    //}
+    int RequiredClicksFor(int soldierIndex)
+    {
+        var def = config.soldiers[soldierIndex];
+        double mult = Math.Pow(0.95, soldiers[soldierIndex].upgradeLevel);
+        double req = def.baseClicks * mult;
+        return Mathf.Max(1, Mathf.RoundToInt((float)req));
+    }
     void UpdateStageSprite()
     {
         if (clickStageSprites == null || clickStageSprites.Length == 0 || bigClickImage == null) return;
@@ -275,7 +284,7 @@ public class EvolutionClickerManager : MonoBehaviour
     void UnlockSoldier(int i)
     {
         var def = config.soldiers[i];
-        int cost = def.GetUnlockCost();
+        int cost = GetSoldierUnlockCost(i);
         if (soldiers[i].unlocked) return;
         if (energy >= cost)
         {
@@ -286,6 +295,127 @@ public class EvolutionClickerManager : MonoBehaviour
         }
     }
 
+    /// Tries to remove soldiers whose total power equals `targetPower`.
+    /// Returns the exact power consumed (== targetPower if possible; otherwise the
+    /// smallest possible >= targetPower), and mutates soldier counts accordingly.
+    int ConsumeSoldiersForPower(int targetPower)
+    {
+        // Make a local snapshot we can modify while searching
+        var counts = new int[soldiers.Count];
+        var powers = new int[soldiers.Count];
+        for (int i = 0; i < soldiers.Count; i++)
+        {
+            counts[i] = soldiers[i].count;
+            powers[i] = config.soldiers[i].power;
+        }
+
+        // First pass: greedy from highest power to reduce the bulk quickly
+        int remaining = targetPower;
+        var take = new int[soldiers.Count];
+
+        // indices sorted by power desc
+        List<int> order = new List<int>();
+        for (int i = 0; i < powers.Length; i++) order.Add(i);
+        order.Sort((a, b) => powers[b].CompareTo(powers[a]));
+
+        foreach (int idx in order)
+        {
+            if (remaining <= 0) break;
+            if (counts[idx] <= 0) continue;
+
+            int canTake = Mathf.Min(counts[idx], remaining / powers[idx]);
+            if (canTake > 0)
+            {
+                take[idx] += canTake;
+                remaining -= canTake * powers[idx];
+            }
+        }
+
+        // If we hit exact, commit
+        if (remaining == 0)
+        {
+            int consumed = 0;
+            for (int i = 0; i < soldiers.Count; i++)
+            {
+                soldiers[i].count -= take[i];
+                consumed += take[i] * powers[i];
+            }
+            return consumed; // == targetPower
+        }
+
+        // Not exact yet. We need to cover the leftover.
+        // Strategy: try to add the minimal extra by taking additional units,
+        // starting from the smallest power upwards to minimize overshoot.
+        // This is fast and near-optimal for small type counts (we have ~7).
+        order.Sort((a, b) => powers[a].CompareTo(powers[b])); // power asc
+
+        int bestOvershoot = int.MaxValue;
+        int[] bestTake = null;
+
+        // Bounded search: try adding up to a few of the smallest units
+        // We’ll iteratively add one unit at a time until we cover the remaining.
+        // (This behaves like coin-change with limited coins.)
+        void TryCommitIfBetter()
+        {
+            int overshoot = -remaining; // remaining <= 0 => overshoot >= 0
+            if (overshoot >= 0 && overshoot < bestOvershoot)
+            {
+                bestOvershoot = overshoot;
+                bestTake = (int[])take.Clone();
+            }
+        }
+
+        // We already did a greedy bulk. Now top-up.
+        // Simple loop: while remaining > 0, try to take the cheapest available unit that exists.
+        // If no unit exists to cover remaining directly, we still pick the smallest available to push remaining below 0.
+        int safeGuard = 10000; // prevent infinite loops in pathological cases
+        while (remaining > 0 && safeGuard-- > 0)
+        {
+            bool tookOne = false;
+            foreach (int idx in order) // ascending powers
+            {
+                if (counts[idx] - take[idx] > 0)
+                {
+                    take[idx] += 1;
+                    remaining -= powers[idx];
+                    tookOne = true;
+                    if (remaining <= 0) TryCommitIfBetter();
+                    break;
+                }
+            }
+            if (!tookOne) break; // no more soldiers to take
+        }
+
+        if (bestTake == null)
+        {
+            // Could not cover (not enough soldiers). Consume everything we can.
+            int consumed = 0;
+            for (int i = 0; i < soldiers.Count; i++)
+            {
+                int t = Mathf.Min(counts[i], take[i]);
+                soldiers[i].count -= t;
+                consumed += t * powers[i];
+            }
+            return consumed; // < targetPower
+        }
+        else
+        {
+            // Commit best solution (exact or minimal overshoot)
+            int consumed = 0;
+            for (int i = 0; i < soldiers.Count; i++)
+            {
+                soldiers[i].count -= bestTake[i];
+                consumed += bestTake[i] * powers[i];
+            }
+            return consumed; // >= targetPower, minimal overshoot found
+        }
+    }
+
+    int GetSoldierUnlockCost(int i)
+    {
+        if(i<=0) return 0;
+        return Mathf.RoundToInt(50f * Mathf.Pow(i, 2.2f));
+    }
     void BuySoldierUpgrade(int i)
     {
         int cost = Mathf.RoundToInt(50f * Mathf.Pow(1.8f, soldiers[i].upgradeLevel)); // SoldierUpgradeCost[i]
@@ -316,13 +446,10 @@ public class EvolutionClickerManager : MonoBehaviour
         if (t.claimed) return;
 
         int totalPower = ComputeTotalPower();
-        if (totalPower >= t.requiredPower)
+        if (totalPower < t.requiredPower) return;
+       int consumed = ConsumeSoldiersForPower(t.requiredPower);
+        if (consumed >= t.requiredPower)
         {
-            // “When unlocked, it reduces Energy temporarily (like sending soldiers).”
-            // Simple temp drain: 10% of current energy (tunable).
-            int drain = Mathf.FloorToInt(energy * 0.10f);
-            energy = Mathf.Max(0, energy - drain);
-
             t.claimed = true;
             RefreshAllUI();
             Save();
@@ -359,7 +486,7 @@ public class EvolutionClickerManager : MonoBehaviour
         if (clickPowerButton != null)
         {
             var txt = clickPowerButton.GetComponentInChildren<TextMeshProUGUI>();
-            if (txt) txt.text = $"Click Power (Lv {clickPowerLevel})\nCost {GetClickUpgradeCost()}";
+            if (txt) txt.text = $"Click Power (Lv {1+clickPowerLevel})\nCost {GetClickUpgradeCost()}";
             clickPowerButton.interactable = gold >= GetClickUpgradeCost();
         }
 
@@ -376,11 +503,11 @@ public class EvolutionClickerManager : MonoBehaviour
             int upCost = Mathf.RoundToInt(50f * Mathf.Pow(1.8f, rt.upgradeLevel));
 
             ui.Bind(def.soldierName, def.icon, rt.count, p01, upCost);
-
+            int unlockCost = GetSoldierUnlockCost(i);
             if (!rt.unlocked)
             {
-                ui.SetLocked(def.GetUnlockCost());
-                ui.unlockBtn.interactable = energy >= def.GetUnlockCost();
+                ui.SetLocked(unlockCost);
+                ui.unlockBtn.interactable = energy >= unlockCost;
             }
             else
             {
@@ -407,8 +534,8 @@ public class EvolutionClickerManager : MonoBehaviour
 
     void Save()
     {
-        PlayerPrefs.SetInt("gold", gold);
-        PlayerPrefs.SetInt("energy", energy);
+        PlayerPrefs.SetFloat("gold", gold);
+        PlayerPrefs.SetFloat("energy", energy);
         PlayerPrefs.SetInt("goldUp", goldUpgradeLevel);
         PlayerPrefs.SetInt("energyUp", energyUpgradeLevel);
         PlayerPrefs.SetInt("clickPow", clickPowerLevel);

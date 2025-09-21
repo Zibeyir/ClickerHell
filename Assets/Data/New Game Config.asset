@@ -20,13 +20,28 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ffd394e79d0402f41a0b10cee8059ddb, type: 2}
   - {fileID: 11400000, guid: a93e9853ebc48d94f85d6d0549082b30, type: 2}
   - {fileID: 11400000, guid: ac308dda2dd9f6e42b218324cf521710, type: 2}
+  - {fileID: 11400000, guid: 923b2cb570ca2804e9126ff4bef4b4ab, type: 2}
+  - {fileID: 11400000, guid: c39c40ade868ee04587e32e1f9dd616b, type: 2}
+  - {fileID: 11400000, guid: 4766f10465cd2fc47828403f427cab48, type: 2}
+  - {fileID: 11400000, guid: 438bc93e2226f5f45a81aff9b2a6d534, type: 2}
   upgrades:
   - {fileID: 11400000, guid: b070ed7c38d15b341810adf79772c5f3, type: 2}
   - {fileID: 11400000, guid: 2e0c875f7d9b0214f9f24de866d3f283, type: 2}
   - {fileID: 11400000, guid: 217c5f9e34248894b9a184335b6c29bf, type: 2}
+  - {fileID: 11400000, guid: e6e554b91c4ec77478d7278d96f655c0, type: 2}
+  - {fileID: 11400000, guid: 4dfb8b6f91859af4cbccc4797a5a209d, type: 2}
+  - {fileID: 11400000, guid: 1d333b6e993d53f4ea774e44e69a4d4d, type: 2}
+  - {fileID: 11400000, guid: 00b30250e365122408a2e41358311e6d, type: 2}
+  territoryBasePower: 100
+  territoryGrowth: 1.6
   territoryNames:
   - 1
   - 2
   - 3
   - 4
+  - 5
+  - 5
+  - 5
+  - 5
+  - 5
   - 5
