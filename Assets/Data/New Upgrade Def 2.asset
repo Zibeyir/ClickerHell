@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeDef
   upgradeName: 
   type: 2
-  icon: {fileID: 0}
+  icon: {fileID: 4635864030170928641, guid: e947352d49de32a4888fe8a692452f24, type: 3}

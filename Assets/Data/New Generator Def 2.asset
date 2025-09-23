@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: New Generator Def 2
   m_EditorClassIdentifier: 
   generatorName: 
-  icon: {fileID: 0}
+  icon: {fileID: 4635864030170928641, guid: e947352d49de32a4888fe8a692452f24, type: 3}
   baseCost: 50
   costGrowth: 1.15
   baseRate: 1
