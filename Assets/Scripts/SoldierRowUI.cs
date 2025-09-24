@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Diagnostics;
 
 public class SoldierRowUI : MonoBehaviour
 {
@@ -9,33 +10,59 @@ public class SoldierRowUI : MonoBehaviour
     public TextMeshProUGUI nameTxt;
     public TextMeshProUGUI countTxt;
     public Slider progressBar;
-    public Button upgradeBtn;
-    public TextMeshProUGUI upgradePriceTxt;
-    public Button unlockBtn;
-    public TextMeshProUGUI unlockPriceTxt;
+    public Button mainBtn;
+    public TextMeshProUGUI mainPriceTxt;
+
+    [Header("Visuals")]
+    public CanvasGroup lockedOverlay; // optional: for fade-in/out effect
+    public CanvasGroup lockedOverlayUnlock; // optional: for fade-in/out effect
 
     public int soldierIndex;
     public float Power01 => progressBar.value;
 
-    public void SetLocked(int cost)
-    {
-        unlockBtn.gameObject.SetActive(true);
-        unlockPriceTxt.text = cost.ToString();
-        upgradeBtn.interactable = false;
-    }
+    bool isUnlocked;
 
-    public void SetUnlocked()
-    {
-        unlockBtn.gameObject.SetActive(false);
-        upgradeBtn.interactable = true;
-    }
-
-    public void Bind(string displayName, Sprite sprite, int count, float progress01, int upgradeCost)
+    // Called by manager every refresh
+    public void Bind(string displayName, Sprite sprite, int count, float progress01, int price, bool unlocked)
     {
         nameTxt.text = displayName;
         icon.sprite = sprite;
         countTxt.text = $"x{count}";
         progressBar.value = Mathf.Clamp01(progress01);
-        upgradePriceTxt.text = upgradeCost.ToString();
+
+        isUnlocked = unlocked;
+
+        if (!unlocked)
+        {
+            // Locked → button acts as Unlock
+            mainPriceTxt.text = $"Unlock {price}";
+            if (lockedOverlay) lockedOverlayUnlock.alpha = 1f;
+        }
+        else
+        {
+            // Unlocked → button acts as Upgrade
+            mainPriceTxt.text = $"Upgrade {price}";
+            if (lockedOverlay) lockedOverlayUnlock.alpha = 0f;
+        }
+    }
+    public void UpgradeCase(bool isUpgrade)
+    {
+        mainBtn.interactable = isUpgrade;
+        if (isUpgrade)
+        {
+            // Locked → button acts as Unlock
+            if (lockedOverlay) lockedOverlay.alpha = 1f;
+        }
+        else
+        {
+            // Unlocked → button acts as Upgrade
+            if (lockedOverlay) lockedOverlay.alpha = .3f;
+        }
+    }
+    public void SetButtonListener(System.Action onClick)
+    {
+        mainBtn.onClick.RemoveAllListeners();
+        if (onClick != null)
+            mainBtn.onClick.AddListener(() => onClick.Invoke());
     }
 }

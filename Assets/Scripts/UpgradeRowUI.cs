@@ -12,10 +12,10 @@ public class UpgradeRowUI : MonoBehaviour
 
     [HideInInspector] public UpgradeType type;
 
-    public void Bind(string name, Sprite sprite, int level, int price)
+    public void Bind(string name, int level, int price)
     {
         nameTxt.text = name;
-        icon.sprite = sprite;
+        
         levelTxt.text = $"Lv {level}";
         priceTxt.text = price.ToString();
     }
