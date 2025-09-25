@@ -270,6 +270,7 @@ public class EvolutionClickerManager : MonoBehaviour
         {
             var ui = Instantiate(territoryRowPrefab, territoryListParent);
             int idx = i;
+            ui.iconImg.sprite = config.territoryIcons[i];
             ui.claimBtn.onClick.AddListener(() => TryClaimTerritory(idx));
             territories[i].ui = ui;
         }

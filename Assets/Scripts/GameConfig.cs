@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [CreateAssetMenu(menuName = "Evolution Army Clicker/Game Config")]
 public class GameConfig : ScriptableObject
@@ -29,6 +30,7 @@ public class GameConfig : ScriptableObject
     [Header("Territory Scaling")]
     public int territoryBasePower = 100; // TerritoryBasePower
     public float territoryGrowth = 1.60f; // TerritoryPowerFactor
+    public List<Sprite> territoryIcons; // Icons for each territory
     [Header("Territories (names only; power computed)")]
     public List<string> territoryNames; // Stone Age → ... → Galactic
 

@@ -416,6 +416,7 @@ MonoBehaviour:
   mainBtn: {fileID: 8247586082237511699}
   mainPriceTxt: {fileID: 3242458839293554058}
   lockedOverlay: {fileID: 120780520691802355}
+  lockedOverlayUnlock: {fileID: 120780520691802355}
   soldierIndex: 0
 --- !u!114 &8247586082237511699
 MonoBehaviour:
