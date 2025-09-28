@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameConfig
   baseGold: 1
   baseEnergy: 1
+  soldierBasePower: 1
+  soldierPowerGrowth: 2.5
+  applyEraBoost: 1
+  eraBoostPerTier: 0.12
   soldiers:
   - {fileID: 11400000, guid: 23207dd4b2279124fa466aa39d70ee5d, type: 2}
   - {fileID: 11400000, guid: 341561d4e61c17747906c41929db166b, type: 2}
@@ -35,11 +39,32 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 447f6fde1bf54854891299a3b958c8ec, type: 2}
   territoryBasePower: 120
   territoryGrowth: 1.65
+  territoryIcons:
+  - {fileID: 367600919409515359, guid: 4e30343cbb583cb47abb962e973b67a2, type: 3}
+  - {fileID: 293677148366057013, guid: a036d521dd964e241b8c6efc2cd03c17, type: 3}
+  - {fileID: -5299286507542750426, guid: 9f1c0fae963ac6d4bb614dbbf9e883af, type: 3}
+  - {fileID: 6874515932384652373, guid: 6ee63d09c06afb345a37574bfb2a6064, type: 3}
+  - {fileID: 5907756553170451081, guid: 70023db0aca905b448dd8bc602b058cd, type: 3}
+  - {fileID: 2421785080735917580, guid: 769dc9d295ab03b42b1f59aa1db931cd, type: 3}
+  - {fileID: 2210245598225354315, guid: 92b2b99fcc345404da30c87d5c8c6e6f, type: 3}
+  - {fileID: 8329250359661230995, guid: e2e049a4c45207e46bf3085d784be2b9, type: 3}
+  - {fileID: -7923106819271682414, guid: 444484dab2ab8354d983d855704ba037, type: 3}
+  - {fileID: -7251294865859371436, guid: 215f4b864528e40419ec381b0fd5d704, type: 3}
+  - {fileID: 5421021184904515697, guid: e2e729523c466da45b6bdb6233631419, type: 3}
+  - {fileID: -4569156437187031170, guid: e6ab69cfdc3005441ba27d51b87e9af3, type: 3}
+  - {fileID: -57932540579910122, guid: 63be69101c83f5e469c1d21ac22c20d3, type: 3}
+  - {fileID: 5289680328889452898, guid: 587c8b57b06a30443840e8d6396443b8, type: 3}
+  - {fileID: 760630755312213388, guid: 415cb2673563b874bbcc06277653eddb, type: 3}
   territoryNames:
   - 1
   - 2
   - 3
   - 4
+  - 5
+  - 5
+  - 5
+  - 5
+  - 5
   - 5
   - 5
   - 5

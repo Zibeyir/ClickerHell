@@ -163,12 +163,12 @@ public class EvolutionClickerManager : MonoBehaviour
 
         // Territories runtime build (formula-driven)
         territories.Clear();
-        for (int i = 0; i < config.territoryNames.Count; i++)
+        for (int i = 0; i < config.territoryIcons.Count; i++)
         {
             int req = TerritoryRequiredPower(i);
             territories.Add(new TerritoryRuntime
             {
-                name = config.territoryNames[i],
+                name = i.ToString(),
                 index = i,
                 requiredPower = req,
                 claimed = PlayerPrefs.GetInt($"t_claim_{i}", 0) == 1
