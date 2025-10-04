@@ -24,6 +24,7 @@ public class EvolutionClickerManager : MonoBehaviour
     public Transform generatorListParent;    // separate container under left panel for Auto Income
 
     [Header("Right Panel (Soldiers)")]
+    public List<Sprite> soldierSpirites;
     public SoldierRowUI soldierRowPrefab;
     public Transform soldierListParent;
 
@@ -150,13 +151,15 @@ public class EvolutionClickerManager : MonoBehaviour
         soldiers.Clear();
         for (int i = 0; i < config.soldiers.Count; i++)
         {
-            var def = config.soldiers[i];
+            //var def = config.soldiers[i];
             var rt = new SoldierRuntime
             {
                 count = PlayerPrefs.GetInt($"s_count_{i}", 0),
                 upgradeLevel = PlayerPrefs.GetInt($"s_up_{i}", 0),
                 progress = PlayerPrefs.GetFloat($"s_prog_{i}", 0),
-                unlocked = def.startsUnlocked || PlayerPrefs.GetInt($"s_unlocked_{i}", def.startsUnlocked ? 1 : 0) == 1
+                unlocked = PlayerPrefs.GetInt($"s_unlocked_{i}", i==0?1:0) == 1
+
+                //unlocked = def.startsUnlocked || PlayerPrefs.GetInt($"s_unlocked_{i}", def.startsUnlocked ? 1 : 0) == 1
             };
             soldiers.Add(rt);
         }
@@ -243,7 +246,7 @@ public class EvolutionClickerManager : MonoBehaviour
 
         for (int i = 0; i < soldiers.Count; i++)
         {
-            var def = config.soldiers[i];
+            //var def = config.soldiers[i];
             var ui = Instantiate(soldierRowPrefab, soldierListParent);
             ui.soldierIndex = i;
 
@@ -525,7 +528,7 @@ public class EvolutionClickerManager : MonoBehaviour
                 float p01 = req > 0 ? (rt.progress / req) : 1f;
                 int upCost = Mathf.RoundToInt(50f * Mathf.Pow(1.8f, rt.upgradeLevel));
                 var def = config.soldiers[i];
-                rt.ui.Bind(def.soldierName, def.icon, rt.count, p01, upCost, rt.unlocked);
+                rt.ui.Bind(def.soldierName, config.soldierIcons[i], rt.count, p01, upCost, rt.unlocked);
             }
         }
     }

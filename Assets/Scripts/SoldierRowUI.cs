@@ -35,13 +35,13 @@ public class SoldierRowUI : MonoBehaviour
         if (!unlocked)
         {
             // Locked → button acts as Unlock
-            mainPriceTxt.text = $"Unlock {price}";
+            mainPriceTxt.text = $"{price}";
             if (lockedOverlay) lockedOverlayUnlock.alpha = 1f;
         }
         else
         {
             // Unlocked → button acts as Upgrade
-            mainPriceTxt.text = $"Upgrade {price}";
+            mainPriceTxt.text = $"{price}";
             if (lockedOverlay) lockedOverlayUnlock.alpha = 0f;
         }
     }

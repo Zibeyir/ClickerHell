@@ -21,6 +21,7 @@ public class GameConfig : ScriptableObject
     [Tooltip("Global power boost applied to ALL soldiers per highest unlocked tier (e.g., 0.12 = +12% per era).")]
     public float eraBoostPerTier = 0.12f;
     [Header("Soldiers & Upgrades")]
+    public List<Sprite> soldierIcons; // Icons for each territory
     public List<SoldierDef> soldiers;   // Ordered by evolution path index
     public List<UpgradeDef> upgrades;   // Left panel: Gold, Energy. Top-left: ClickPower
 
