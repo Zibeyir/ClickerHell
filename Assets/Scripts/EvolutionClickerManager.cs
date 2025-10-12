@@ -61,8 +61,8 @@ public class EvolutionClickerManager : MonoBehaviour
 
     #endregion
     // ======= Runtime State =======
-    double gold;
-    double energy;
+    public double gold;
+    public static double energy;
     int clickMultiplier = 1; // reserved for future timed boosts (x2/x3/x5)
 
     int goldUpgradeLevel;    // Gold += 1 * (1.15^L) * Mult
@@ -75,6 +75,7 @@ public class EvolutionClickerManager : MonoBehaviour
         public int upgradeLevel;  // reduces required clicks by 5% each level
         public float progress;
         public bool unlocked;
+        public float baseClicks;
         public SoldierRowUI ui;
     }
     List<SoldierRuntime> soldiers = new();
@@ -320,9 +321,9 @@ public class EvolutionClickerManager : MonoBehaviour
 
     int RequiredClicksFor(int soldierIndex)
     {
-        var def = config.soldiers[soldierIndex];
+        var def = soldiers[soldierIndex];
         double mult = Math.Pow(0.95, soldiers[soldierIndex].upgradeLevel);
-        double req = def.baseClicks * mult;
+        double req = soldierRowPrefab.baseClicks * mult;
         return Mathf.Max(1, Mathf.RoundToInt((float)req));
     }
 
@@ -528,6 +529,8 @@ public class EvolutionClickerManager : MonoBehaviour
                 float p01 = req > 0 ? (rt.progress / req) : 1f;
                 int upCost = Mathf.RoundToInt(50f * Mathf.Pow(1.8f, rt.upgradeLevel));
                 var def = config.soldiers[i];
+                Debug.Log("Unlock RefleshUI");
+
                 rt.ui.Bind(def.soldierName, config.soldierIcons[i], rt.count, p01, upCost, rt.unlocked);
             }
         }
@@ -727,7 +730,7 @@ public class EvolutionClickerManager : MonoBehaviour
             float p01 = req > 0 ? (rt.progress / req) : 1f;
             int upCost = Mathf.RoundToInt(50f * Mathf.Pow(1.8f, rt.upgradeLevel));
             int unlockCost = GetSoldierUnlockCost(i);
-
+            Debug.Log("Unlock RefleshUI");
             ui.Bind(def.soldierName, def.icon, rt.count, p01,
           rt.unlocked ? upCost : unlockCost, rt.unlocked);
 
@@ -742,8 +745,10 @@ public class EvolutionClickerManager : MonoBehaviour
         for (int i = 0; i < territories.Count; i++)
         {
             var t = territories[i];
-            t.ui.Bind(t.name, t.requiredPower, t.claimed);
+            t.ui.Bind(t.name, t.requiredPower, t.claimed, !t.claimed && ComputeTotalPower() >= t.requiredPower);
             t.ui.claimBtn.interactable = !t.claimed && ComputeTotalPower() >= t.requiredPower;
+            //t.ui.claimBtn.interactable = true;
+
         }
 
         // Generators

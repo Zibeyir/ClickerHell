@@ -8,10 +8,13 @@ public class TerritoryRowUI : MonoBehaviour
     public TextMeshProUGUI reqPowerTxt;
     public Button claimBtn;
     public Image iconImg;
-    public void Bind(string name, int requiredPower, bool unlocked)
+    public CanvasGroup lockedOverlay; // optional: for fade-in/out effect
+
+    public void Bind(string name, int requiredPower, bool unlocked, bool unlockedOverlay)
     {
         nameTxt.text = name;
-        reqPowerTxt.text = unlocked ? "Claimed" : $"Req: {requiredPower}";
-        claimBtn.interactable = !unlocked;
+        reqPowerTxt.text = unlocked ? "captured" : requiredPower.ToString();
+        claimBtn.interactable = unlockedOverlay;
+        if (lockedOverlay) lockedOverlay.alpha = !unlocked ? (unlockedOverlay ? .8f : .5f) : 1f;
     }
 }

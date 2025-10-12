@@ -18,6 +18,30 @@ MonoBehaviour:
   soldierPowerGrowth: 2.5
   applyEraBoost: 1
   eraBoostPerTier: 0.12
+  soldierIcons:
+  - {fileID: 5193449981310105005, guid: b21f10bbfcd454a4d9cbaff4cf4b4c15, type: 3}
+  - {fileID: -2148593848928422816, guid: 693dd262599face48845c6d0c9c2a029, type: 3}
+  - {fileID: 4326428056366636927, guid: 42d61f51bd5125541a2772425b928bd4, type: 3}
+  - {fileID: 5852730933446053474, guid: a3c6b75720a877049bc19a4c1b335852, type: 3}
+  - {fileID: 2473302833676844655, guid: 478e722a5f9e1d041a5150aee3bff26a, type: 3}
+  - {fileID: -7454494333246844149, guid: fbbcb20abe5a56a45aba5b3e5ed59da8, type: 3}
+  - {fileID: -2891989121678696024, guid: 5e0cc598a36ae8a43b5b27db2b90210f, type: 3}
+  - {fileID: -3116357951448159913, guid: 643da010b5ca8c74a89d9589d5ea936f, type: 3}
+  - {fileID: -6635436072300629012, guid: 2066f4cb8d7894e4e9099cd3103af9d5, type: 3}
+  - {fileID: -6939034429137267317, guid: 8750bd2b8f121d04681ec9c55f4ca918, type: 3}
+  - {fileID: 5672366155461925743, guid: 65c07abe68850744e90a71e1f9e3eff6, type: 3}
+  - {fileID: -7364798223328463720, guid: dae403a52d8ae924d88c4461efcd883d, type: 3}
+  - {fileID: 3667947098332384710, guid: df34f8b74e979394b9b9a2ae7cf1c568, type: 3}
+  - {fileID: -3157627127582121574, guid: 670bc22922156184dbce3f7484f16e68, type: 3}
+  - {fileID: 8014751129749143421, guid: 3c891d3696aa88d4982a9dbaee5b29b8, type: 3}
+  - {fileID: 2136380665414098009, guid: b6275ee291ca96e428e16909867ed991, type: 3}
+  - {fileID: 5524879775515158902, guid: 1d8265403a3517044ad117e2c1d1c474, type: 3}
+  - {fileID: 4603604004677671719, guid: 50a0ebba0ecc0134c8a44bee06da403c, type: 3}
+  - {fileID: -7369875724492889757, guid: 23d8e66ccd6b44a4486a4e150ce623a5, type: 3}
+  - {fileID: -2526268346450453929, guid: 9bcbbe5fd2e6f3c4d87cd0fc9beabc07, type: 3}
+  - {fileID: 5872862743560863317, guid: 8044202785c8ad2448c75043aceb9ea2, type: 3}
+  - {fileID: -1763871433538573118, guid: d2856bb453e708f4aa63165afdcdaf7b, type: 3}
+  - {fileID: 4774196487941315331, guid: 5330943c27ad2b84db91e33a5d372036, type: 3}
   soldiers:
   - {fileID: 11400000, guid: 23207dd4b2279124fa466aa39d70ee5d, type: 2}
   - {fileID: 11400000, guid: 341561d4e61c17747906c41929db166b, type: 2}
@@ -71,7 +95,7 @@ MonoBehaviour:
   - 5
   - 5
   - 5
-  generatorTiers: 6
+  generatorTiers: 15
   generatorNames: []
   genTierBaseCost: 30
   genTierCostGrowth: 5

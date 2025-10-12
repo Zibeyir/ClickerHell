@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Diagnostics;
 
 public class SoldierRowUI : MonoBehaviour
 {
@@ -17,11 +16,21 @@ public class SoldierRowUI : MonoBehaviour
     public CanvasGroup lockedOverlay; // optional: for fade-in/out effect
     public CanvasGroup lockedOverlayUnlock; // optional: for fade-in/out effect
 
+    public Image UnlockImage;
+    public Sprite UnlockIcon;
+    public Sprite CoinIconUpgrade;
     public int soldierIndex;
     public float Power01 => progressBar.value;
 
-    bool isUnlocked;
+    public bool isUnlocked;
 
+    //[Header("Progress / Power")]
+    public int baseClicks = 10;               // BaseClicks[i]
+    public int power = 1;                     // SoldierPower[i]
+
+    //[Header("Unlock")]
+    //public bool startsUnlocked;               // true for Caveman
+    //public int index;      
     // Called by manager every refresh
     public void Bind(string displayName, Sprite sprite, int count, float progress01, int price, bool unlocked)
     {
@@ -31,18 +40,22 @@ public class SoldierRowUI : MonoBehaviour
         progressBar.value = Mathf.Clamp01(progress01);
 
         isUnlocked = unlocked;
-
-        if (!unlocked)
+        Debug.Log("Unlocked: " + unlocked);
+        if (unlocked)
         {
             // Locked → button acts as Unlock
             mainPriceTxt.text = $"{price}";
             if (lockedOverlay) lockedOverlayUnlock.alpha = 1f;
+            if (UnlockImage) UnlockImage.sprite = CoinIconUpgrade;
         }
         else
         {
+            countTxt.text = $"Unlock";
+
             // Unlocked → button acts as Upgrade
             mainPriceTxt.text = $"{price}";
-            if (lockedOverlay) lockedOverlayUnlock.alpha = 0f;
+            if (lockedOverlay) lockedOverlayUnlock.alpha = EvolutionClickerManager.energy > price ? .7f : .4f;
+            if (UnlockImage) UnlockImage.sprite = UnlockIcon;
         }
     }
     public void UpgradeCase(bool isUpgrade)
