@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using static UnityEngine.Rendering.DebugUI.Table;
 
 [DisallowMultipleComponent]
 public class EvolutionClickerManager : MonoBehaviour
@@ -91,7 +92,7 @@ public class EvolutionClickerManager : MonoBehaviour
     List<TerritoryRuntime> territories = new();
 
     // Generators are fully encapsulated in this system
-    GeneratorSystem gens = new GeneratorSystem();
+    public GeneratorSystem gens = new GeneratorSystem();
 
     // (Optional) small throttler for UI refreshes during GPS tick
     float uiRefreshTimer;
@@ -283,23 +284,23 @@ public class EvolutionClickerManager : MonoBehaviour
     void BuildGeneratorsUI()
     {
         if (!generatorListParent || !generatorRowPrefab) return;
-        foreach (Transform c in generatorListParent) Destroy(c.gameObject);
+        // (Transform c in generatorListParent) Destroy(c.gameObject);
 
         for (int i = 0; i < gens.tiers.Count; i++)
         {
-            var row = Instantiate(generatorRowPrefab, generatorListParent);
-            gens.tiers[i].ui = row;
+            //var row = Instantiate(generatorRowPrefab, generatorListParent);
+            //gens.tiers[i].ui = row;
 
-            int idx = i;
-            row.buyBtn.onClick.AddListener(() =>
-            {
-                if (gens.TryBuy(idx, ref gold))
-                {
-                    RefreshGeneratorsUI();
-                    RefreshTopBars();
-                    Save();
-                }
-            });
+            //int idx = i;
+            //row.buyBtn.onClick.AddListener(() =>
+            //{
+            //    if (gens.TryBuy(idx, ref gold))
+            //    {
+            //        RefreshGeneratorsUI();
+            //        RefreshTopBars();
+            //        Save();
+            //    }
+            //});
         }
     }
 
@@ -677,6 +678,25 @@ public class EvolutionClickerManager : MonoBehaviour
 
         // >>> NEW: grant rewards now
         GrantTerritoryRewards(i, required);
+        gens.tiers[i].ui = t.ui.upgradeRowUI;
+
+        int idx = i;
+        t.ui.claimBtn.onClick.RemoveAllListeners();
+        if (gens.First(idx, ref gold))
+        {
+            RefreshGeneratorsUI();
+            RefreshTopBars();
+            Save();
+        }
+        t.ui.claimBtn.onClick.AddListener(() =>
+        {
+            if (gens.TryBuy(idx, ref gold))
+            {
+                RefreshGeneratorsUI();
+                RefreshTopBars();
+                Save();
+            }
+        });
 
         RefreshAllUI(false);
         Save();
@@ -772,7 +792,8 @@ public class EvolutionClickerManager : MonoBehaviour
             double rate = gens.TierRate(i);     // gps for this tier
             double next = gens.NextCost(i);     // price for next unit
 
-            string name = $"{gens.GetTierName(i)} (+" + rate.ToString("0.##") + "/s)";
+            string name = $"(+" + rate.ToString("0.##") + "/s)";
+            Debug.Log("Upgrade Coin " + name);
             row.Bind(name, gens.tiers[i].count, (int)Math.Ceiling(next));
             row.buyBtn.interactable = gens.CanBuy(i, gold);
         }

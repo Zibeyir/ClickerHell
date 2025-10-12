@@ -9,7 +9,7 @@ public class GeneratorSystem
     public class TierRuntime
     {
         public int count;               // how many owned
-        [NonSerialized] public UpgradeRowUI ui; // optional UI hook (set by manager)
+        public UpgradeRowUI ui; // optional UI hook (set by manager)
     }
 
     public List<TierRuntime> tiers = new();
@@ -101,7 +101,13 @@ public class GeneratorSystem
         tiers[i].count++;
         return true;
     }
-
+    public bool First(int i, ref double gold)
+    {
+        double cost = NextCost(i);
+        
+        tiers[i].count++;
+        return true;
+    }
     // ---------- Ticking (auto income) ----------
     // Adds GPS * deltaTime into gold using an integer deposit buffer.
     public void Tick(double deltaTime, ref double gold)

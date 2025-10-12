@@ -4,11 +4,15 @@ using TMPro;
 
 public class TerritoryRowUI : MonoBehaviour
 {
+    public UpgradeRowUI upgradeRowUI;
     public TextMeshProUGUI nameTxt;
     public TextMeshProUGUI reqPowerTxt;
     public Button claimBtn;
     public Image iconImg;
     public CanvasGroup lockedOverlay; // optional: for fade-in/out effect
+    public Image coinImage;
+    public Sprite coinSprite;
+    public Sprite capturedSprite;
 
     public void Bind(string name, int requiredPower, bool unlocked, bool unlockedOverlay)
     {

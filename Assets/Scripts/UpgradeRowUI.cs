@@ -4,7 +4,6 @@ using TMPro;
 
 public class UpgradeRowUI : MonoBehaviour
 {
-    public Image icon;
     public TextMeshProUGUI nameTxt;
     public TextMeshProUGUI levelTxt;
     public TextMeshProUGUI priceTxt;
@@ -16,7 +15,7 @@ public class UpgradeRowUI : MonoBehaviour
     {
         nameTxt.text = name;
         
-        levelTxt.text = $"Lv {level}";
+        if(levelTxt) levelTxt.text = $"Lv {level}";
         priceTxt.text = price.ToString();
     }
 }
