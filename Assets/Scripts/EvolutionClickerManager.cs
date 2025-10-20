@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using static UnityEngine.Rendering.DebugUI.Table;
 
 [DisallowMultipleComponent]
 public class EvolutionClickerManager : MonoBehaviour
@@ -16,14 +17,17 @@ public class EvolutionClickerManager : MonoBehaviour
     public Sprite[] clickStageSprites; // optional: stone → sword → gun → laser → energy blade
 
     [Header("Left Panel (Multipliers)")]
-    public UpgradeRowUI upgradeRowPrefab;      // reused for Gold/Energy multipliers
-    public Transform upgradeListParent;      // parent container for multipliers (and/or header)
+    public UpgradeRowUI upgradeRowGoldPrefab;      // reused for Gold/Energy multipliers
+    //public Transform upgradeListGoldParent;      // parent container for multipliers (and/or header)
+    public UpgradeRowUI upgradeRowEnergyPrefab;      // reused for Gold/Energy multipliers
+    //public Transform upgradeListEnergyParent;
 
     [Header("Left Panel (Generators)")]
     public UpgradeRowUI generatorRowPrefab;    // reuse UpgradeRowUI for generators too
     public Transform generatorListParent;    // separate container under left panel for Auto Income
 
     [Header("Right Panel (Soldiers)")]
+    public List<Sprite> soldierSpirites;
     public SoldierRowUI soldierRowPrefab;
     public Transform soldierListParent;
 
@@ -37,14 +41,37 @@ public class EvolutionClickerManager : MonoBehaviour
     public TextMeshProUGUI energyTxt;
     public TextMeshProUGUI totalPowerTxt;
 
+    public static int AddText;
+    #region Territory Rewards Tuning
+    [Header("Territory Rewards (tuning)")]
+    [Tooltip("Base gold chunk per territory, exponential by index.")]
+    public double rewardBaseGold = 50;
+
+    [Tooltip("Gold growth factor per territory index (1.8–2.1 typical).")]
+    public float rewardGoldGrowth = 1.9f;
+
+    [Tooltip("Also grant this many seconds worth of current GPS (keeps rewards relevant).")]
+    public float rewardGpsSeconds = 120f; // ~2 minutes of current GPS
+
+    [Tooltip("Refund ~30% of the territory requirement as soldiers of the highest unlocked tier.")]
+    [Range(0f, 1f)] public float soldierRefundFactor = 0.30f;
+
+    [Tooltip("Optional sprinkle from the refunded bundle into lower tiers (fraction of bundle).")]
+    [Range(0f, 0.5f)] public float lowerTierSprinkle = 0.10f;
+
+    [Tooltip("Optional small Energy bonus per territory (set to 0 to disable).")]
+    public double rewardEnergyBase = 0; // e.g., 10
+    public float rewardEnergyGrowth = 1.5f;
+
+    #endregion
     // ======= Runtime State =======
-    double gold;
-    double energy;
+    public double gold;
+    public static double energy;
     int clickMultiplier = 1; // reserved for future timed boosts (x2/x3/x5)
 
     int goldUpgradeLevel;    // Gold += 1 * (1.15^L) * Mult
     int energyUpgradeLevel;  // Energy += 1 * (1.10^L) * Mult
-    int clickPowerLevel;     // ClickValue = 1 + L (virtual clicks)
+    public static int clickPowerLevel;     // ClickValue = 1 + L (virtual clicks)
     int VirtualClicks => 1 + clickPowerLevel;
     class SoldierRuntime
     {
@@ -52,11 +79,13 @@ public class EvolutionClickerManager : MonoBehaviour
         public int upgradeLevel;  // reduces required clicks by 5% each level
         public float progress;
         public bool unlocked;
+        public float baseClicks;
         public SoldierRowUI ui;
     }
     List<SoldierRuntime> soldiers = new();
 
-    class TerritoryRuntime
+    [Serializable]
+    public class TerritoryRuntime
     {
         public string name;
         public int index;
@@ -64,10 +93,10 @@ public class EvolutionClickerManager : MonoBehaviour
         public bool claimed;
         public TerritoryRowUI ui;
     }
-    List<TerritoryRuntime> territories = new();
+    public List<TerritoryRuntime> territories = new();
 
     // Generators are fully encapsulated in this system
-    GeneratorSystem gens = new GeneratorSystem();
+    public GeneratorSystem gens = new GeneratorSystem();
 
     // (Optional) small throttler for UI refreshes during GPS tick
     float uiRefreshTimer;
@@ -86,6 +115,7 @@ public class EvolutionClickerManager : MonoBehaviour
         clickPowerButton?.onClick.AddListener(BuyClickPower);
 
         RefreshAllUI(true);
+        UpdateStageSprite();
     }
 
     void Update()
@@ -126,27 +156,29 @@ public class EvolutionClickerManager : MonoBehaviour
 
         // Soldiers runtime build
         soldiers.Clear();
-        for (int i = 0; i < config.soldiers.Count; i++)
+        for (int i = 0; i < config.soldierIcons.Count; i++)
         {
-            var def = config.soldiers[i];
+            //var def = config.soldiers[i];
             var rt = new SoldierRuntime
             {
                 count = PlayerPrefs.GetInt($"s_count_{i}", 0),
                 upgradeLevel = PlayerPrefs.GetInt($"s_up_{i}", 0),
                 progress = PlayerPrefs.GetFloat($"s_prog_{i}", 0),
-                unlocked = def.startsUnlocked || PlayerPrefs.GetInt($"s_unlocked_{i}", def.startsUnlocked ? 1 : 0) == 1
+                unlocked = PlayerPrefs.GetInt($"s_unlocked_{i}", i == 0 ? 1 : 0) == 1
+
+                //unlocked = def.startsUnlocked || PlayerPrefs.GetInt($"s_unlocked_{i}", def.startsUnlocked ? 1 : 0) == 1
             };
             soldiers.Add(rt);
         }
 
         // Territories runtime build (formula-driven)
         territories.Clear();
-        for (int i = 0; i < config.territoryNames.Count; i++)
+        for (int i = 0; i < config.territoryIcons.Count; i++)
         {
             int req = TerritoryRequiredPower(i);
             territories.Add(new TerritoryRuntime
             {
-                name = config.territoryNames[i],
+                name = " ",
                 index = i,
                 requiredPower = req,
                 claimed = PlayerPrefs.GetInt($"t_claim_{i}", 0) == 1
@@ -154,8 +186,8 @@ public class EvolutionClickerManager : MonoBehaviour
         }
 
         // Generators
-        gens.Init(config);
-        gens.LoadFromPrefs();
+
+
     }
 
     void Save()
@@ -189,26 +221,28 @@ public class EvolutionClickerManager : MonoBehaviour
         BuildUpgradesUI();
         BuildSoldiersUI();
         BuildTerritoriesUI();
+        gens.Init(config, territories);
+        gens.LoadFromPrefs();
         BuildGeneratorsUI();
     }
 
     void BuildUpgradesUI()
     {
-        if (!upgradeListParent || !upgradeRowPrefab) return;
-        foreach (Transform c in upgradeListParent) Destroy(c.gameObject);
+        // (!upgradeListParent || !upgradeRowPrefab) return;
+        //foreach (Transform c in upgradeListParent) Destroy(c.gameObject);
 
         // Gold Multiplier row
-        var goldRow = Instantiate(upgradeRowPrefab, upgradeListParent);
-        goldRow.type = UpgradeType.Gold;
-        goldRow.buyBtn.onClick.AddListener(() =>
+        //var goldRow = Instantiate(upgradeRowPrefab, upgradeListParent);
+        upgradeRowGoldPrefab.type = UpgradeType.Gold;
+        upgradeRowGoldPrefab.buyBtn.onClick.AddListener(() =>
         {
             BuyUpgrade(UpgradeType.Gold);
         });
 
         // Energy Multiplier row
-        var energyRow = Instantiate(upgradeRowPrefab, upgradeListParent);
-        energyRow.type = UpgradeType.Energy;
-        energyRow.buyBtn.onClick.AddListener(() =>
+        //var energyRow = Instantiate(upgradeRowPrefab, upgradeListParent);
+        upgradeRowEnergyPrefab.type = UpgradeType.Energy;
+        upgradeRowEnergyPrefab.buyBtn.onClick.AddListener(() =>
         {
             BuyUpgrade(UpgradeType.Energy);
         });
@@ -221,17 +255,23 @@ public class EvolutionClickerManager : MonoBehaviour
 
         for (int i = 0; i < soldiers.Count; i++)
         {
-            var def = config.soldiers[i];
+            //var def = config.soldiers[i];
             var ui = Instantiate(soldierRowPrefab, soldierListParent);
             ui.soldierIndex = i;
 
             int idx = i;
-            ui.upgradeBtn.onClick.AddListener(() => BuySoldierUpgrade(idx));
-            ui.unlockBtn.onClick.AddListener(() => UnlockSoldier(idx));
+            ui.SetButtonListener(() =>
+            {
+                if (!soldiers[idx].unlocked)
+                    UnlockSoldier(idx);
+                else
+                    BuySoldierUpgrade(idx);
+            });
 
             soldiers[i].ui = ui;
         }
     }
+
 
     void BuildTerritoriesUI()
     {
@@ -240,8 +280,9 @@ public class EvolutionClickerManager : MonoBehaviour
 
         for (int i = 0; i < territories.Count; i++)
         {
-            var ui = Instantiate(territoryRowPrefab,territoryListParent);
+            var ui = Instantiate(territoryRowPrefab, territoryListParent);
             int idx = i;
+            ui.iconImg.sprite = config.territoryIcons[i];
             ui.claimBtn.onClick.AddListener(() => TryClaimTerritory(idx));
             territories[i].ui = ui;
         }
@@ -250,27 +291,26 @@ public class EvolutionClickerManager : MonoBehaviour
     void BuildGeneratorsUI()
     {
         if (!generatorListParent || !generatorRowPrefab) return;
-        foreach (Transform c in generatorListParent) Destroy(c.gameObject);
+        // (Transform c in generatorListParent) Destroy(c.gameObject);
 
         for (int i = 0; i < gens.tiers.Count; i++)
         {
-            var row = Instantiate(generatorRowPrefab, generatorListParent);
-            gens.tiers[i].ui = row;
+            //var row = Instantiate(generatorRowPrefab, generatorListParent);
+            //gens.tiers[i].ui = row;
 
-            int idx = i;
-            row.buyBtn.onClick.AddListener(() =>
-            {
-                if (gens.TryBuy(idx, ref gold))
-                {
-                    RefreshGeneratorsUI();
-                    RefreshTopBars();
-                    Save();
-                }
-            });
+            //int idx = i;
+            //row.buyBtn.onClick.AddListener(() =>
+            //{
+            //    if (gens.TryBuy(idx, ref gold))
+            //    {
+            //        RefreshGeneratorsUI();
+            //        RefreshTopBars();
+            //        Save();
+            //    }
+            //});
         }
     }
 
-    // ================== Click / Gains ==================
 
     int ClickValue => 1 + clickPowerLevel; // virtual clicks
 
@@ -288,9 +328,9 @@ public class EvolutionClickerManager : MonoBehaviour
 
     int RequiredClicksFor(int soldierIndex)
     {
-        var def = config.soldiers[soldierIndex];
+        var def = soldiers[soldierIndex];
         double mult = Math.Pow(0.95, soldiers[soldierIndex].upgradeLevel);
-        double req = def.baseClicks * mult;
+        double req = soldierRowPrefab.baseClicks * mult;
         return Mathf.Max(1, Mathf.RoundToInt((float)req));
     }
 
@@ -298,7 +338,7 @@ public class EvolutionClickerManager : MonoBehaviour
     {
         int g = GoldGainPerTapInt();
         int e = EnergyGainPerTapInt();
-        
+
 
         gold += g;
         energy += e;
@@ -337,13 +377,13 @@ public class EvolutionClickerManager : MonoBehaviour
     }
     void UpdateStageSprite()
     {
-        if (bigClickImage == null || clickStageSprites == null || clickStageSprites.Length == 0) return;
+        if (bigClickImage == null || config.soldierIcons == null || config.soldierIcons.Count == 0) return;
 
         int highest = 0;
         for (int i = 0; i < soldiers.Count; i++)
             if (soldiers[i].unlocked) highest = i;
 
-        bigClickImage.sprite = clickStageSprites[Mathf.Clamp(highest, 0, clickStageSprites.Length - 1)];
+        bigClickImage.sprite = config.soldierIcons[Mathf.Clamp(highest, 0, config.soldierIcons.Count - 1)];
     }
 
     // ================== Upgrades ==================
@@ -423,7 +463,7 @@ public class EvolutionClickerManager : MonoBehaviour
     {
         // i = evolution order in config.soldiers
         if (i <= 0) return 0;
-        return Mathf.RoundToInt(100f * Mathf.Pow(2.2f,i-1));
+        return Mathf.RoundToInt(100f * Mathf.Pow(2.2f, i - 1));
     }
     int GetSoldierUpgradeCost(int i)
     {
@@ -441,6 +481,65 @@ public class EvolutionClickerManager : MonoBehaviour
             UpdateStageSprite();
             RefreshAllUI(false);
             Save();
+        }
+    }
+    void GrantTerritoryRewards(int territoryIndex, int requiredPowerJustClaimed)
+    {
+        // --- GOLD: base exponential + a chunk of your current GPS ---
+        double gps = gens.TotalGPS(); // keeps reward relevant to your economy
+        double baseGold = rewardBaseGold * Math.Pow(rewardGoldGrowth, territoryIndex);
+        double timedGold = gps * rewardGpsSeconds;
+        double rewardGold = Math.Floor(baseGold + timedGold);
+
+        gold += rewardGold;
+
+        // --- ENERGY (optional) ---
+        if (rewardEnergyBase > 0)
+        {
+            double e = rewardEnergyBase * Math.Pow(rewardEnergyGrowth, territoryIndex);
+            energy += Math.Floor(e);
+        }
+
+        // --- SOLDIER REFUND: give back ~30% of the requirement as units ---
+        // Convert requiredPower to an approximate unit count at your strongest unlocked tier
+        int highest = HighestUnlockedTier();
+        int strongestPower = Mathf.Max(1, SoldierPower(highest));
+
+        int bundleUnits = Mathf.Max(0,
+            Mathf.RoundToInt(requiredPowerJustClaimed * soldierRefundFactor / strongestPower));
+
+        if (bundleUnits > 0)
+        {
+            // Main refund goes to the strongest tier
+            soldiers[highest].count += bundleUnits;
+
+            // Optional sprinkle into earlier tiers (helps mixed armies)
+            if (lowerTierSprinkle > 0f && highest > 0)
+            {
+                float each = (bundleUnits * lowerTierSprinkle) / highest;
+                for (int t = 0; t < highest; t++)
+                    soldiers[t].count += Mathf.RoundToInt(each);
+            }
+        }
+
+        // Optionally: you could show a popup with rewardGold/bundleUnits here
+
+        // Update UI after rewards
+        RefreshTopBars();
+        // Soldiers UI shows new counts
+        for (int i = 0; i < soldiers.Count; i++)
+        {
+            var rt = soldiers[i];
+            if (rt.ui)
+            {
+                int req = RequiredClicksFor(i);
+                float p01 = req > 0 ? (rt.progress / req) : 1f;
+                int upCost = Mathf.RoundToInt(50f * Mathf.Pow(1.8f, rt.upgradeLevel));
+                Debug.Log("Unlock RefleshUI " + i);
+                Debug.Log("Unlock RefleshUI");
+
+                rt.ui.Bind(config.soldierIcons[i], rt.count, p01, upCost, rt.unlocked);
+            }
         }
     }
 
@@ -570,20 +669,65 @@ public class EvolutionClickerManager : MonoBehaviour
     void TryClaimTerritory(int i)
     {
         var t = territories[i];
-        if (t.claimed) return;
+        if (!t.claimed)
+        {
+            Debug.Log("TryClaimTerritory " + i);
 
-        int totalPower = ComputeTotalPower();
-        if (totalPower < t.requiredPower) return;
+            int totalPower = ComputeTotalPower();
+            if (totalPower < t.requiredPower) return;
 
-        // Spend soldiers to meet the requirement
-        int consumed = ConsumeSoldiersForPower(t.requiredPower);
-        // (Optional) You can log overshoot if consumed > requiredPower
+            int required = t.requiredPower;
 
-        t.claimed = true;
+            // Spend soldiers to meet the requirement
+            int consumed = ConsumeSoldiersForPower(required);
+            // consumed should be >= required (minimal overshoot), but we reward based on 'required'
+
+            t.claimed = true;
+            t.ui.upgradeRowUI.Claimed = true;
+            // >>> NEW: grant rewards now
+            GrantTerritoryRewards(i, required);
+            gens.tiers[i].ui = t.ui.upgradeRowUI;
+
+            int idx = i;
+            //t.ui.claimBtn.onClick.RemoveAllListeners();
+            if (gens.First(idx, ref gold))
+            {
+                //RefreshGeneratorsUI();
+                //RefreshTopBars();
+                //Save();
+            }
+            //t.ui.claimBtn.onClick.AddListener(() =>
+            //{
+            //    if (gens.TryBuy(idx, ref gold))
+            //    {
+            //        RefreshGeneratorsUI();
+            //        RefreshTopBars();
+            //        Save();
+            //    }
+            //});
+        }
+        else
+        {
+            Debug.Log(" _TryClaimTerritory " + i);
+
+            t.ui.claimBtn.onClick.RemoveAllListeners();
+            t.ui.claimBtn.onClick.AddListener(() =>
+            {
+                if (gens.TryBuy(i, ref gold))
+                {
+                    RefreshGeneratorsUI();
+                    RefreshTopBars();
+                    Save();
+                }
+            });
+        }
+
+
 
         RefreshAllUI(false);
         Save();
     }
+
 
     // ================== UI Refresh ==================
 
@@ -591,25 +735,15 @@ public class EvolutionClickerManager : MonoBehaviour
     {
         RefreshTopBars();
 
-        // Multipliers
-        if (upgradeListParent)
+        if (upgradeRowGoldPrefab)
         {
-            foreach (Transform c in upgradeListParent)
-            {
-                var row = c.GetComponent<UpgradeRowUI>();
-                if (!row) continue;
-
-                if (row.type == UpgradeType.Gold)
-                {
-                    row.Bind("Gold Multiplier", FindIcon(UpgradeType.Gold), goldUpgradeLevel, GetGoldUpgradeCost());
-                    row.buyBtn.interactable = gold >= GetGoldUpgradeCost();
-                }
-                else if (row.type == UpgradeType.Energy)
-                {
-                    row.Bind("Energy Multiplier", FindIcon(UpgradeType.Energy), energyUpgradeLevel, GetEnergyUpgradeCost());
-                    row.buyBtn.interactable = gold >= GetEnergyUpgradeCost(); // switch to energy if desired
-                }
-            }
+            upgradeRowGoldPrefab.Bind("Gold Multiplier", goldUpgradeLevel, GetGoldUpgradeCost());
+            upgradeRowGoldPrefab.buyBtn.interactable = gold >= GetGoldUpgradeCost();
+        }
+        if (upgradeRowEnergyPrefab)
+        {
+            upgradeRowEnergyPrefab.Bind("Energy Multiplier", energyUpgradeLevel, GetEnergyUpgradeCost());
+            upgradeRowEnergyPrefab.buyBtn.interactable = gold >= GetEnergyUpgradeCost(); // switch to energy if desired
         }
 
         // Click Power button
@@ -623,7 +757,8 @@ public class EvolutionClickerManager : MonoBehaviour
         // Soldiers
         for (int i = 0; i < soldiers.Count; i++)
         {
-            var def = config.soldiers[i];
+            var img = config.soldierIcons[i];
+
             var rt = soldiers[i];
             var ui = rt.ui;
             if (!ui) continue;
@@ -632,27 +767,26 @@ public class EvolutionClickerManager : MonoBehaviour
             float p01 = req > 0 ? (rt.progress / req) : 1f;
             int upCost = Mathf.RoundToInt(50f * Mathf.Pow(1.8f, rt.upgradeLevel));
             int unlockCost = GetSoldierUnlockCost(i);
+            Debug.Log("Unlock RefleshUI");
+            ui.Bind(img, rt.count, p01,
+          rt.unlocked ? upCost : unlockCost, rt.unlocked);
 
-            ui.Bind(def.soldierName, def.icon, rt.count, p01, upCost);
-
+            // Interactable only if player has enough currency
             if (!rt.unlocked)
-            {
-                ui.SetLocked(unlockCost);
-                ui.unlockBtn.interactable = energy >= unlockCost;
-            }
+                ui.UpgradeCase(energy >= unlockCost);
             else
-            {
-                ui.SetUnlocked();
-                ui.upgradeBtn.interactable = gold >= upCost;
-            }
+                ui.UpgradeCase(gold >= upCost);
         }
 
         // Territories
         for (int i = 0; i < territories.Count; i++)
         {
             var t = territories[i];
-            t.ui.Bind(t.name, t.requiredPower, t.claimed);
+            t.ui.Bind(t.name, t.requiredPower, t.claimed, !t.claimed && ComputeTotalPower() >= t.requiredPower);
             t.ui.claimBtn.interactable = !t.claimed && ComputeTotalPower() >= t.requiredPower;
+            t.ui.upgradeRowUI.Claimed = t.claimed;
+            //t.ui.claimBtn.interactable = true;
+
         }
 
         // Generators
@@ -663,7 +797,7 @@ public class EvolutionClickerManager : MonoBehaviour
     {
         if (goldTxt) goldTxt.text = ((long)Math.Floor(gold)).ToString();
         if (energyTxt) energyTxt.text = ((long)Math.Floor(energy)).ToString();
-        if (totalPowerTxt) totalPowerTxt.text = ComputeTotalPower().ToString();
+        if (totalPowerTxt) totalPowerTxt.text = "Army: " + ComputeTotalPower().ToString();
     }
 
     void RefreshGeneratorsUI()
@@ -671,13 +805,14 @@ public class EvolutionClickerManager : MonoBehaviour
         for (int i = 0; i < gens.tiers.Count; i++)
         {
             var row = gens.tiers[i].ui;
-            if (!row) continue;
+            if (!row || !row.Claimed) continue;
 
             double rate = gens.TierRate(i);     // gps for this tier
             double next = gens.NextCost(i);     // price for next unit
 
-            string name = $"{gens.GetTierName(i)} (+" + rate.ToString("0.##") + "/s)";
-            row.Bind(name, null, gens.tiers[i].count, (int)Math.Ceiling(next));
+            string name = $"(+" + rate.ToString("0.##") + "/s)";
+            Debug.Log("Upgrade Coin " + name);
+            row.Bind(name, gens.tiers[i].count, (int)Math.Ceiling(next));
             row.buyBtn.interactable = gens.CanBuy(i, gold);
         }
     }

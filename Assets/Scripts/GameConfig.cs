@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [CreateAssetMenu(menuName = "Evolution Army Clicker/Game Config")]
 public class GameConfig : ScriptableObject
@@ -20,6 +21,7 @@ public class GameConfig : ScriptableObject
     [Tooltip("Global power boost applied to ALL soldiers per highest unlocked tier (e.g., 0.12 = +12% per era).")]
     public float eraBoostPerTier = 0.12f;
     [Header("Soldiers & Upgrades")]
+    public List<Sprite> soldierIcons; // Icons for each territory
     public List<SoldierDef> soldiers;   // Ordered by evolution path index
     public List<UpgradeDef> upgrades;   // Left panel: Gold, Energy. Top-left: ClickPower
 
@@ -29,6 +31,7 @@ public class GameConfig : ScriptableObject
     [Header("Territory Scaling")]
     public int territoryBasePower = 100; // TerritoryBasePower
     public float territoryGrowth = 1.60f; // TerritoryPowerFactor
+    public List<Sprite> territoryIcons; // Icons for each territory
     [Header("Territories (names only; power computed)")]
     public List<string> territoryNames; // Stone Age → ... → Galactic
 

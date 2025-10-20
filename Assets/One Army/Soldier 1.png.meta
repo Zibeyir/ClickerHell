@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a48350ecae3fcc743a1457b144d3fc1d
+guid: b21f10bbfcd454a4d9cbaff4cf4b4c15
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4283697987602844751
-    second: Soldier 1_0
+      213: 5193449981310105005
+    second: ChatGPT_Image_Sep_23__2025__05_46_28_PM-removebg-preview_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,7 +72,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 1024
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Soldier 1_0
+      name: ChatGPT_Image_Sep_23__2025__05_46_28_PM-removebg-preview_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 297
-        height: 860
+        x: 32
+        y: 4
+        width: 291
+        height: 536
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f4c8f1caf90c27b30800000000000000
-      internalID: 4283697987602844751
+      spriteID: da57fbeed37d21840800000000000000
+      internalID: 5193449981310105005
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Soldier 1_0: 4283697987602844751
+      ChatGPT_Image_Sep_23__2025__05_46_28_PM-removebg-preview_0: 5193449981310105005
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

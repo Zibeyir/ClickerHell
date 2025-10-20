@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static EvolutionClickerManager;
 
 [Serializable]
 public class GeneratorSystem
@@ -9,7 +10,7 @@ public class GeneratorSystem
     public class TierRuntime
     {
         public int count;               // how many owned
-        [NonSerialized] public UpgradeRowUI ui; // optional UI hook (set by manager)
+        public UpgradeRowUI ui; // optional UI hook (set by manager)
     }
 
     public List<TierRuntime> tiers = new();
@@ -19,13 +20,13 @@ public class GeneratorSystem
     GameConfig cfg;
 
     // ---------- Lifecycle ----------
-    public void Init(GameConfig config)
+    public void Init(GameConfig config, List<TerritoryRuntime> territoryRuntimes)
     {
         cfg = config;
         tiers.Clear();
         int n = Mathf.Max(0, cfg.generatorTiers);
         for (int i = 0; i < n; i++)
-            tiers.Add(new TierRuntime { count = 0 });
+            tiers.Add(new TierRuntime { count = 0, ui = territoryRuntimes[i].ui.upgradeRowUI });
         gpsAccum = 0;
     }
 
@@ -101,7 +102,13 @@ public class GeneratorSystem
         tiers[i].count++;
         return true;
     }
-
+    public bool First(int i, ref double gold)
+    {
+        double cost = NextCost(i);
+        
+        tiers[i].count++;
+        return true;
+    }
     // ---------- Ticking (auto income) ----------
     // Adds GPS * deltaTime into gold using an integer deposit buffer.
     public void Tick(double deltaTime, ref double gold)
