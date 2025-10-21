@@ -756,6 +756,7 @@ GameObject:
   - component: {fileID: 105831905}
   - component: {fileID: 105831907}
   - component: {fileID: 105831906}
+  - component: {fileID: 105831908}
   m_Layer: 5
   m_Name: Cities (30)
   m_TagString: Untagged
@@ -796,7 +797,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -820,6 +821,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 105831904}
   m_CullTransparentMesh: 1
+--- !u!225 &105831908
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105831904}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &106961313
 GameObject:
   m_ObjectHideFlags: 0
@@ -1466,6 +1479,7 @@ MonoBehaviour:
   rewardEnergyBase: 0
   rewardEnergyGrowth: 1.5
   gold: 0
+  territories: []
   gens:
     tiers: []
 --- !u!4 &252354343
@@ -1494,6 +1508,7 @@ GameObject:
   - component: {fileID: 288374574}
   - component: {fileID: 288374576}
   - component: {fileID: 288374575}
+  - component: {fileID: 288374577}
   m_Layer: 5
   m_Name: Cities (21)
   m_TagString: Untagged
@@ -1534,7 +1549,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1558,6 +1573,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 288374573}
   m_CullTransparentMesh: 1
+--- !u!225 &288374577
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288374573}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &299283869
 GameObject:
   m_ObjectHideFlags: 0
@@ -1785,6 +1812,7 @@ GameObject:
   - component: {fileID: 304450389}
   - component: {fileID: 304450391}
   - component: {fileID: 304450390}
+  - component: {fileID: 304450392}
   m_Layer: 5
   m_Name: Cities (12)
   m_TagString: Untagged
@@ -1825,7 +1853,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1849,6 +1877,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 304450388}
   m_CullTransparentMesh: 1
+--- !u!225 &304450392
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 304450388}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &319271333
 GameObject:
   m_ObjectHideFlags: 0
@@ -3074,6 +3114,7 @@ GameObject:
   - component: {fileID: 465045060}
   - component: {fileID: 465045062}
   - component: {fileID: 465045061}
+  - component: {fileID: 465045063}
   m_Layer: 5
   m_Name: Cities (4)
   m_TagString: Untagged
@@ -3114,7 +3155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -3138,6 +3179,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 465045059}
   m_CullTransparentMesh: 1
+--- !u!225 &465045063
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465045059}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1001 &473216076
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3457,6 +3510,7 @@ GameObject:
   - component: {fileID: 481930093}
   - component: {fileID: 481930095}
   - component: {fileID: 481930094}
+  - component: {fileID: 481930096}
   m_Layer: 5
   m_Name: Cities (2)
   m_TagString: Untagged
@@ -3497,7 +3551,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -3521,6 +3575,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481930092}
   m_CullTransparentMesh: 1
+--- !u!225 &481930096
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481930092}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &487436573
 GameObject:
   m_ObjectHideFlags: 0
@@ -3789,6 +3855,7 @@ GameObject:
   - component: {fileID: 500768004}
   - component: {fileID: 500768006}
   - component: {fileID: 500768005}
+  - component: {fileID: 500768007}
   m_Layer: 5
   m_Name: Cities (9)
   m_TagString: Untagged
@@ -3829,7 +3896,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -3853,6 +3920,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 500768003}
   m_CullTransparentMesh: 1
+--- !u!225 &500768007
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 500768003}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &501087628
 GameObject:
   m_ObjectHideFlags: 0
@@ -3864,6 +3943,7 @@ GameObject:
   - component: {fileID: 501087629}
   - component: {fileID: 501087631}
   - component: {fileID: 501087630}
+  - component: {fileID: 501087632}
   m_Layer: 5
   m_Name: Cities (22)
   m_TagString: Untagged
@@ -3904,7 +3984,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -3928,6 +4008,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 501087628}
   m_CullTransparentMesh: 1
+--- !u!225 &501087632
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 501087628}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &501125398
 GameObject:
   m_ObjectHideFlags: 0
@@ -4370,6 +4462,7 @@ GameObject:
   - component: {fileID: 558895114}
   - component: {fileID: 558895116}
   - component: {fileID: 558895115}
+  - component: {fileID: 558895117}
   m_Layer: 5
   m_Name: Cities (27)
   m_TagString: Untagged
@@ -4410,7 +4503,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -4434,6 +4527,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 558895113}
   m_CullTransparentMesh: 1
+--- !u!225 &558895117
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558895113}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &560397413
 GameObject:
   m_ObjectHideFlags: 0
@@ -4445,6 +4550,7 @@ GameObject:
   - component: {fileID: 560397414}
   - component: {fileID: 560397416}
   - component: {fileID: 560397415}
+  - component: {fileID: 560397417}
   m_Layer: 5
   m_Name: Cities (14)
   m_TagString: Untagged
@@ -4485,7 +4591,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -4509,6 +4615,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 560397413}
   m_CullTransparentMesh: 1
+--- !u!225 &560397417
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 560397413}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &564879291
 GameObject:
   m_ObjectHideFlags: 0
@@ -4671,6 +4789,7 @@ GameObject:
   - component: {fileID: 597183176}
   - component: {fileID: 597183178}
   - component: {fileID: 597183177}
+  - component: {fileID: 597183179}
   m_Layer: 5
   m_Name: Cities (8)
   m_TagString: Untagged
@@ -4711,7 +4830,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -4735,6 +4854,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 597183175}
   m_CullTransparentMesh: 1
+--- !u!225 &597183179
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 597183175}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &604574766
 GameObject:
   m_ObjectHideFlags: 0
@@ -5409,6 +5540,7 @@ GameObject:
   - component: {fileID: 728031403}
   - component: {fileID: 728031405}
   - component: {fileID: 728031404}
+  - component: {fileID: 728031406}
   m_Layer: 5
   m_Name: Cities (25)
   m_TagString: Untagged
@@ -5449,7 +5581,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -5473,6 +5605,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 728031402}
   m_CullTransparentMesh: 1
+--- !u!225 &728031406
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 728031402}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &729623989
 GameObject:
   m_ObjectHideFlags: 0
@@ -6141,6 +6285,7 @@ GameObject:
   - component: {fileID: 796103757}
   - component: {fileID: 796103759}
   - component: {fileID: 796103758}
+  - component: {fileID: 796103760}
   m_Layer: 5
   m_Name: Cities (6)
   m_TagString: Untagged
@@ -6181,7 +6326,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -6205,6 +6350,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 796103756}
   m_CullTransparentMesh: 1
+--- !u!225 &796103760
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796103756}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &797018267
 GameObject:
   m_ObjectHideFlags: 0
@@ -6432,6 +6589,7 @@ GameObject:
   - component: {fileID: 802921264}
   - component: {fileID: 802921266}
   - component: {fileID: 802921265}
+  - component: {fileID: 802921267}
   m_Layer: 5
   m_Name: Cities (3)
   m_TagString: Untagged
@@ -6472,7 +6630,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -6496,6 +6654,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 802921263}
   m_CullTransparentMesh: 1
+--- !u!225 &802921267
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802921263}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!224 &841906273
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6907,6 +7077,7 @@ GameObject:
   - component: {fileID: 885779642}
   - component: {fileID: 885779644}
   - component: {fileID: 885779643}
+  - component: {fileID: 885779645}
   m_Layer: 5
   m_Name: Cities (15)
   m_TagString: Untagged
@@ -6947,7 +7118,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -6971,6 +7142,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 885779641}
   m_CullTransparentMesh: 1
+--- !u!225 &885779645
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885779641}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &886460869
 GameObject:
   m_ObjectHideFlags: 0
@@ -7160,6 +7343,7 @@ GameObject:
   - component: {fileID: 1019792868}
   - component: {fileID: 1019792870}
   - component: {fileID: 1019792869}
+  - component: {fileID: 1019792871}
   m_Layer: 5
   m_Name: Cities (19)
   m_TagString: Untagged
@@ -7200,7 +7384,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -7224,6 +7408,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1019792867}
   m_CullTransparentMesh: 1
+--- !u!225 &1019792871
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1019792867}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1077925359
 GameObject:
   m_ObjectHideFlags: 0
@@ -7908,6 +8104,7 @@ GameObject:
   - component: {fileID: 1191269345}
   - component: {fileID: 1191269347}
   - component: {fileID: 1191269346}
+  - component: {fileID: 1191269348}
   m_Layer: 5
   m_Name: Cities (28)
   m_TagString: Untagged
@@ -7948,7 +8145,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -7972,6 +8169,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1191269344}
   m_CullTransparentMesh: 1
+--- !u!225 &1191269348
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1191269344}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1195814130
 GameObject:
   m_ObjectHideFlags: 0
@@ -7983,6 +8192,7 @@ GameObject:
   - component: {fileID: 1195814131}
   - component: {fileID: 1195814133}
   - component: {fileID: 1195814132}
+  - component: {fileID: 1195814134}
   m_Layer: 5
   m_Name: Cities (23)
   m_TagString: Untagged
@@ -8023,7 +8233,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -8047,6 +8257,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1195814130}
   m_CullTransparentMesh: 1
+--- !u!225 &1195814134
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195814130}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1204318599
 GameObject:
   m_ObjectHideFlags: 0
@@ -9082,6 +9304,7 @@ GameObject:
   - component: {fileID: 1310448111}
   - component: {fileID: 1310448113}
   - component: {fileID: 1310448112}
+  - component: {fileID: 1310448114}
   m_Layer: 5
   m_Name: Cities (20)
   m_TagString: Untagged
@@ -9122,7 +9345,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -9146,6 +9369,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1310448110}
   m_CullTransparentMesh: 1
+--- !u!225 &1310448114
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310448110}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1312358341
 GameObject:
   m_ObjectHideFlags: 0
@@ -9298,6 +9533,7 @@ GameObject:
   - component: {fileID: 1317762668}
   - component: {fileID: 1317762670}
   - component: {fileID: 1317762669}
+  - component: {fileID: 1317762671}
   m_Layer: 5
   m_Name: Cities (18)
   m_TagString: Untagged
@@ -9338,7 +9574,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -9362,6 +9598,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1317762667}
   m_CullTransparentMesh: 1
+--- !u!225 &1317762671
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317762667}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1318487901
 GameObject:
   m_ObjectHideFlags: 0
@@ -9373,6 +9621,7 @@ GameObject:
   - component: {fileID: 1318487902}
   - component: {fileID: 1318487904}
   - component: {fileID: 1318487903}
+  - component: {fileID: 1318487905}
   m_Layer: 5
   m_Name: Cities (16)
   m_TagString: Untagged
@@ -9413,7 +9662,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -9437,6 +9686,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1318487901}
   m_CullTransparentMesh: 1
+--- !u!225 &1318487905
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318487901}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1322968299
 GameObject:
   m_ObjectHideFlags: 0
@@ -9793,6 +10054,7 @@ GameObject:
   - component: {fileID: 1359050783}
   - component: {fileID: 1359050785}
   - component: {fileID: 1359050784}
+  - component: {fileID: 1359050786}
   m_Layer: 5
   m_Name: Cities (26)
   m_TagString: Untagged
@@ -9833,7 +10095,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -9857,6 +10119,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1359050782}
   m_CullTransparentMesh: 1
+--- !u!225 &1359050786
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359050782}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1363568795
 GameObject:
   m_ObjectHideFlags: 0
@@ -10947,6 +11221,7 @@ GameObject:
   - component: {fileID: 1511905619}
   - component: {fileID: 1511905621}
   - component: {fileID: 1511905620}
+  - component: {fileID: 1511905622}
   m_Layer: 5
   m_Name: Cities (7)
   m_TagString: Untagged
@@ -10987,7 +11262,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -11011,6 +11286,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1511905618}
   m_CullTransparentMesh: 1
+--- !u!225 &1511905622
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1511905618}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1515109607
 GameObject:
   m_ObjectHideFlags: 0
@@ -11265,6 +11552,7 @@ GameObject:
   - component: {fileID: 1531221979}
   - component: {fileID: 1531221981}
   - component: {fileID: 1531221980}
+  - component: {fileID: 1531221982}
   m_Layer: 5
   m_Name: Cities (1)
   m_TagString: Untagged
@@ -11305,7 +11593,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -11329,6 +11617,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1531221978}
   m_CullTransparentMesh: 1
+--- !u!225 &1531221982
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531221978}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1532807826
 GameObject:
   m_ObjectHideFlags: 0
@@ -11716,6 +12016,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1576761342}
   - component: {fileID: 1576761341}
+  - component: {fileID: 1576761343}
   m_Layer: 0
   m_Name: MapButtons
   m_TagString: Untagged
@@ -11771,6 +12072,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1576761343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1576761340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ae5a88ae7f5ccd4e803298922fc1a77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cities:
+  - {fileID: 1581693877}
+  - {fileID: 1531221982}
+  - {fileID: 481930096}
+  - {fileID: 802921267}
+  - {fileID: 465045063}
+  - {fileID: 2056758696}
+  - {fileID: 796103760}
+  - {fileID: 1511905622}
+  - {fileID: 597183179}
+  - {fileID: 500768007}
+  - {fileID: 1878220036}
+  - {fileID: 2044724113}
+  - {fileID: 304450392}
+  - {fileID: 1760773500}
+  - {fileID: 560397417}
+  - {fileID: 885779645}
+  - {fileID: 1318487905}
+  - {fileID: 1590882756}
+  - {fileID: 1317762671}
+  - {fileID: 1019792871}
+  - {fileID: 1310448114}
+  - {fileID: 288374577}
+  - {fileID: 501087632}
+  - {fileID: 1195814134}
+  - {fileID: 1723283577}
+  - {fileID: 728031406}
+  - {fileID: 1359050786}
+  - {fileID: 558895117}
+  - {fileID: 1191269348}
+  - {fileID: 1689503133}
+  - {fileID: 105831908}
+  Worldutton: {fileID: 5942759570523763347}
+  evolutionClickerManager: {fileID: 252354342}
 --- !u!1 &1581693873
 GameObject:
   m_ObjectHideFlags: 0
@@ -11782,6 +12129,7 @@ GameObject:
   - component: {fileID: 1581693874}
   - component: {fileID: 1581693876}
   - component: {fileID: 1581693875}
+  - component: {fileID: 1581693877}
   m_Layer: 5
   m_Name: Cities
   m_TagString: Untagged
@@ -11822,7 +12170,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -11846,6 +12194,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1581693873}
   m_CullTransparentMesh: 1
+--- !u!225 &1581693877
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581693873}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1582325631
 GameObject:
   m_ObjectHideFlags: 0
@@ -12124,6 +12484,7 @@ GameObject:
   - component: {fileID: 1590882753}
   - component: {fileID: 1590882755}
   - component: {fileID: 1590882754}
+  - component: {fileID: 1590882756}
   m_Layer: 5
   m_Name: Cities (17)
   m_TagString: Untagged
@@ -12164,7 +12525,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -12188,6 +12549,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1590882752}
   m_CullTransparentMesh: 1
+--- !u!225 &1590882756
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1590882752}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1596708564
 GameObject:
   m_ObjectHideFlags: 0
@@ -13184,6 +13557,7 @@ GameObject:
   - component: {fileID: 1689503130}
   - component: {fileID: 1689503132}
   - component: {fileID: 1689503131}
+  - component: {fileID: 1689503133}
   m_Layer: 5
   m_Name: Cities (29)
   m_TagString: Untagged
@@ -13224,7 +13598,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -13248,6 +13622,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1689503129}
   m_CullTransparentMesh: 1
+--- !u!225 &1689503133
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689503129}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1692441978
 GameObject:
   m_ObjectHideFlags: 0
@@ -13805,6 +14191,7 @@ GameObject:
   - component: {fileID: 1723283574}
   - component: {fileID: 1723283576}
   - component: {fileID: 1723283575}
+  - component: {fileID: 1723283577}
   m_Layer: 5
   m_Name: Cities (24)
   m_TagString: Untagged
@@ -13845,7 +14232,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -13869,6 +14256,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1723283573}
   m_CullTransparentMesh: 1
+--- !u!225 &1723283577
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723283573}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1728681658
 GameObject:
   m_ObjectHideFlags: 0
@@ -13959,6 +14358,7 @@ GameObject:
   - component: {fileID: 1760773497}
   - component: {fileID: 1760773499}
   - component: {fileID: 1760773498}
+  - component: {fileID: 1760773500}
   m_Layer: 5
   m_Name: Cities (13)
   m_TagString: Untagged
@@ -13999,7 +14399,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -14023,6 +14423,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1760773496}
   m_CullTransparentMesh: 1
+--- !u!225 &1760773500
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1760773496}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!224 &1797661748
 RectTransform:
   m_ObjectHideFlags: 0
@@ -15120,6 +15532,7 @@ GameObject:
   - component: {fileID: 1878220033}
   - component: {fileID: 1878220035}
   - component: {fileID: 1878220034}
+  - component: {fileID: 1878220036}
   m_Layer: 5
   m_Name: Cities (10)
   m_TagString: Untagged
@@ -15160,7 +15573,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -15184,6 +15597,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1878220032}
   m_CullTransparentMesh: 1
+--- !u!225 &1878220036
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878220032}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1899710273
 GameObject:
   m_ObjectHideFlags: 0
@@ -16268,6 +16693,7 @@ GameObject:
   - component: {fileID: 2044724110}
   - component: {fileID: 2044724112}
   - component: {fileID: 2044724111}
+  - component: {fileID: 2044724113}
   m_Layer: 5
   m_Name: Cities (11)
   m_TagString: Untagged
@@ -16308,7 +16734,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -16332,6 +16758,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2044724109}
   m_CullTransparentMesh: 1
+--- !u!225 &2044724113
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044724109}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &2056758692
 GameObject:
   m_ObjectHideFlags: 0
@@ -16343,6 +16781,7 @@ GameObject:
   - component: {fileID: 2056758693}
   - component: {fileID: 2056758695}
   - component: {fileID: 2056758694}
+  - component: {fileID: 2056758696}
   m_Layer: 5
   m_Name: Cities (5)
   m_TagString: Untagged
@@ -16383,7 +16822,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -16407,6 +16846,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2056758692}
   m_CullTransparentMesh: 1
+--- !u!225 &2056758696
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056758692}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &2078150247
 GameObject:
   m_ObjectHideFlags: 0
