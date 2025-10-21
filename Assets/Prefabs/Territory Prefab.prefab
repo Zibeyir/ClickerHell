@@ -109,8 +109,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -36.5, y: -20.8}
-  m_SizeDelta: {x: 89.5, y: 26.3267}
+  m_AnchoredPosition: {x: -21.9885, y: -20.8}
+  m_SizeDelta: {x: 104.0115, y: 26.3267}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &3771813423397078649
 CanvasRenderer:
@@ -140,7 +140,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e926c3a1034b24dc590fee0e16fbbb12, type: 2}
   m_sharedMaterial: {fileID: -968653153587164002, guid: e926c3a1034b24dc590fee0e16fbbb12,
@@ -168,11 +168,11 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
+  m_fontSize: 19.65
   m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 16.88
+  m_fontSizeMin: 1
   m_fontSizeMax: 45.33
   m_fontStyle: 1
   m_HorizontalAlignment: 4
@@ -309,7 +309,7 @@ MonoBehaviour:
   m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 16.88
+  m_fontSizeMin: 1
   m_fontSizeMax: 45.33
   m_fontStyle: 1
   m_HorizontalAlignment: 4
@@ -603,6 +603,7 @@ MonoBehaviour:
   priceTxt: {fileID: 428465138443986420}
   buyBtn: {fileID: 8880738866670318342}
   type: 0
+  Claimed: 0
 --- !u!95 &8666718071398629260
 Animator:
   serializedVersion: 7
