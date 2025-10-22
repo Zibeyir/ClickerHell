@@ -36,7 +36,10 @@ public class EvolutionClickerManager : MonoBehaviour
     public Transform territoryListParent;
 
     [Header("Top/Bottom Text")]
-    public Button clickPowerButton;            // top-left button for Click Power
+    public Button clickPowerButton;
+    public TextMeshProUGUI ClickxTxt;
+    public TextMeshProUGUI ClickCoinTxt;
+    // top-left button for Click Power
     public TextMeshProUGUI goldTxt;
     public TextMeshProUGUI energyTxt;
     public TextMeshProUGUI totalPowerTxt;
@@ -749,8 +752,10 @@ public class EvolutionClickerManager : MonoBehaviour
         // Click Power button
         if (clickPowerButton)
         {
-            var txt = clickPowerButton.GetComponentInChildren<TextMeshProUGUI>();
-            if (txt) txt.text = $"Click Power (x{1 + clickPowerLevel})\nCost {GetClickUpgradeCost()}";
+           // var txt = clickPowerButton.GetComponentInChildren<TextMeshProUGUI>();
+            ClickxTxt.text = $"Click Power (x{1 + clickPowerLevel})";
+            ClickCoinTxt.text = $"{GetClickUpgradeCost()}";
+            //if (txt) txt.text = $"Click Power (x{1 + clickPowerLevel})\nCost {GetClickUpgradeCost()}";
             clickPowerButton.interactable = gold >= GetClickUpgradeCost();
         }
 

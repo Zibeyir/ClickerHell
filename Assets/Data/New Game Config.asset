@@ -61,7 +61,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e9b0bdc26df9d084a8fc0ee5afbc65e6, type: 2}
   - {fileID: 11400000, guid: be45d69267f92544e8503dae9a5f8a49, type: 2}
   - {fileID: 11400000, guid: 447f6fde1bf54854891299a3b958c8ec, type: 2}
-  territoryBasePower: 120
+  territoryBasePower: 10
   territoryGrowth: 1.65
   territoryIcons:
   - {fileID: 367600919409515359, guid: 4e30343cbb583cb47abb962e973b67a2, type: 3}
