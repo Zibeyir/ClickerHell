@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 444484dab2ab8354d983d855704ba037
+guid: 769dc9d295ab03b42b1f59aa1db931cd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7923106819271682414
-    second: Home7_0
+      213: 2421785080735917580
+    second: Home4_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Home7_0
+      name: Home4_0
       rect:
         serializedVersion: 2
-        x: 10
-        y: 9
-        width: 354
-        height: 250
+        x: 6
+        y: 18
+        width: 159
+        height: 113
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 29616d783587b0290800000000000000
-      internalID: -7923106819271682414
+      spriteID: c06ea9323b8eb9120800000000000000
+      internalID: 2421785080735917580
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Home7_0: -7923106819271682414
+      Home4_0: 2421785080735917580
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

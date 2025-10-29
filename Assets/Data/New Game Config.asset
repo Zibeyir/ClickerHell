@@ -19,29 +19,32 @@ MonoBehaviour:
   applyEraBoost: 1
   eraBoostPerTier: 0.12
   soldierIcons:
-  - {fileID: 5193449981310105005, guid: b21f10bbfcd454a4d9cbaff4cf4b4c15, type: 3}
-  - {fileID: -2148593848928422816, guid: 693dd262599face48845c6d0c9c2a029, type: 3}
-  - {fileID: 4326428056366636927, guid: 42d61f51bd5125541a2772425b928bd4, type: 3}
-  - {fileID: 5852730933446053474, guid: a3c6b75720a877049bc19a4c1b335852, type: 3}
-  - {fileID: 2473302833676844655, guid: 478e722a5f9e1d041a5150aee3bff26a, type: 3}
-  - {fileID: -7454494333246844149, guid: fbbcb20abe5a56a45aba5b3e5ed59da8, type: 3}
-  - {fileID: -2891989121678696024, guid: 5e0cc598a36ae8a43b5b27db2b90210f, type: 3}
-  - {fileID: -3116357951448159913, guid: 643da010b5ca8c74a89d9589d5ea936f, type: 3}
-  - {fileID: -6635436072300629012, guid: 2066f4cb8d7894e4e9099cd3103af9d5, type: 3}
-  - {fileID: -6939034429137267317, guid: 8750bd2b8f121d04681ec9c55f4ca918, type: 3}
-  - {fileID: 5672366155461925743, guid: 65c07abe68850744e90a71e1f9e3eff6, type: 3}
+  - {fileID: 21300000, guid: b21f10bbfcd454a4d9cbaff4cf4b4c15, type: 3}
+  - {fileID: 21300000, guid: 693dd262599face48845c6d0c9c2a029, type: 3}
+  - {fileID: 21300000, guid: 42d61f51bd5125541a2772425b928bd4, type: 3}
+  - {fileID: 21300000, guid: a3c6b75720a877049bc19a4c1b335852, type: 3}
+  - {fileID: 21300000, guid: 478e722a5f9e1d041a5150aee3bff26a, type: 3}
+  - {fileID: 21300000, guid: fbbcb20abe5a56a45aba5b3e5ed59da8, type: 3}
+  - {fileID: 21300000, guid: 5e0cc598a36ae8a43b5b27db2b90210f, type: 3}
+  - {fileID: 21300000, guid: 643da010b5ca8c74a89d9589d5ea936f, type: 3}
+  - {fileID: 21300000, guid: 2066f4cb8d7894e4e9099cd3103af9d5, type: 3}
+  - {fileID: 21300000, guid: a9baf33f2219fea4e865adc7025cdb81, type: 3}
+  - {fileID: 21300000, guid: 8750bd2b8f121d04681ec9c55f4ca918, type: 3}
+  - {fileID: 21300000, guid: 65c07abe68850744e90a71e1f9e3eff6, type: 3}
   - {fileID: 21300000, guid: dae403a52d8ae924d88c4461efcd883d, type: 3}
-  - {fileID: 3667947098332384710, guid: df34f8b74e979394b9b9a2ae7cf1c568, type: 3}
-  - {fileID: -3157627127582121574, guid: 670bc22922156184dbce3f7484f16e68, type: 3}
-  - {fileID: 8014751129749143421, guid: 3c891d3696aa88d4982a9dbaee5b29b8, type: 3}
-  - {fileID: 2136380665414098009, guid: b6275ee291ca96e428e16909867ed991, type: 3}
-  - {fileID: 5524879775515158902, guid: 1d8265403a3517044ad117e2c1d1c474, type: 3}
-  - {fileID: 4603604004677671719, guid: 50a0ebba0ecc0134c8a44bee06da403c, type: 3}
-  - {fileID: -7369875724492889757, guid: 23d8e66ccd6b44a4486a4e150ce623a5, type: 3}
-  - {fileID: -2526268346450453929, guid: 9bcbbe5fd2e6f3c4d87cd0fc9beabc07, type: 3}
-  - {fileID: 5872862743560863317, guid: 8044202785c8ad2448c75043aceb9ea2, type: 3}
-  - {fileID: -1763871433538573118, guid: d2856bb453e708f4aa63165afdcdaf7b, type: 3}
-  - {fileID: 4774196487941315331, guid: 5330943c27ad2b84db91e33a5d372036, type: 3}
+  - {fileID: 21300000, guid: df34f8b74e979394b9b9a2ae7cf1c568, type: 3}
+  - {fileID: 21300000, guid: 670bc22922156184dbce3f7484f16e68, type: 3}
+  - {fileID: 21300000, guid: 3c891d3696aa88d4982a9dbaee5b29b8, type: 3}
+  - {fileID: 21300000, guid: b6275ee291ca96e428e16909867ed991, type: 3}
+  - {fileID: 21300000, guid: 1d8265403a3517044ad117e2c1d1c474, type: 3}
+  - {fileID: 21300000, guid: 50a0ebba0ecc0134c8a44bee06da403c, type: 3}
+  - {fileID: 21300000, guid: 23d8e66ccd6b44a4486a4e150ce623a5, type: 3}
+  - {fileID: 21300000, guid: 9bcbbe5fd2e6f3c4d87cd0fc9beabc07, type: 3}
+  - {fileID: 21300000, guid: 8044202785c8ad2448c75043aceb9ea2, type: 3}
+  - {fileID: 21300000, guid: d2856bb453e708f4aa63165afdcdaf7b, type: 3}
+  - {fileID: 21300000, guid: 5330943c27ad2b84db91e33a5d372036, type: 3}
+  - {fileID: 21300000, guid: cec0f2cfbb7b34f44bd8006ed430b57e, type: 3}
+  - {fileID: 21300000, guid: fbbcf6297c8e37148b961b193219786d, type: 3}
   soldiers:
   - {fileID: 11400000, guid: 23207dd4b2279124fa466aa39d70ee5d, type: 2}
   - {fileID: 11400000, guid: 341561d4e61c17747906c41929db166b, type: 2}
@@ -64,21 +67,32 @@ MonoBehaviour:
   territoryBasePower: 10
   territoryGrowth: 1.65
   territoryIcons:
-  - {fileID: 367600919409515359, guid: 4e30343cbb583cb47abb962e973b67a2, type: 3}
-  - {fileID: 293677148366057013, guid: a036d521dd964e241b8c6efc2cd03c17, type: 3}
-  - {fileID: -5299286507542750426, guid: 9f1c0fae963ac6d4bb614dbbf9e883af, type: 3}
-  - {fileID: 6874515932384652373, guid: 6ee63d09c06afb345a37574bfb2a6064, type: 3}
-  - {fileID: 5907756553170451081, guid: 70023db0aca905b448dd8bc602b058cd, type: 3}
-  - {fileID: 2421785080735917580, guid: 769dc9d295ab03b42b1f59aa1db931cd, type: 3}
-  - {fileID: 2210245598225354315, guid: 92b2b99fcc345404da30c87d5c8c6e6f, type: 3}
-  - {fileID: 8329250359661230995, guid: e2e049a4c45207e46bf3085d784be2b9, type: 3}
-  - {fileID: -7923106819271682414, guid: 444484dab2ab8354d983d855704ba037, type: 3}
-  - {fileID: -7251294865859371436, guid: 215f4b864528e40419ec381b0fd5d704, type: 3}
-  - {fileID: 5421021184904515697, guid: e2e729523c466da45b6bdb6233631419, type: 3}
-  - {fileID: -4569156437187031170, guid: e6ab69cfdc3005441ba27d51b87e9af3, type: 3}
-  - {fileID: -57932540579910122, guid: 63be69101c83f5e469c1d21ac22c20d3, type: 3}
-  - {fileID: 5289680328889452898, guid: 587c8b57b06a30443840e8d6396443b8, type: 3}
-  - {fileID: 760630755312213388, guid: 415cb2673563b874bbcc06277653eddb, type: 3}
+  - {fileID: 21300000, guid: 83ceb2b33d3cf254f9fc187281ab17af, type: 3}
+  - {fileID: 21300000, guid: c063a55bc71e9c14bbc80283761a94e4, type: 3}
+  - {fileID: 21300000, guid: 4ac7e7273cdaafc4b9a0526f31a3d0e8, type: 3}
+  - {fileID: 21300000, guid: 656c17bd4a489944b94dce87fd6cb5c4, type: 3}
+  - {fileID: 21300000, guid: 70023db0aca905b448dd8bc602b058cd, type: 3}
+  - {fileID: 21300000, guid: 6ee63d09c06afb345a37574bfb2a6064, type: 3}
+  - {fileID: 21300000, guid: 769dc9d295ab03b42b1f59aa1db931cd, type: 3}
+  - {fileID: 21300000, guid: 8fc19283fdf4dd8439978ddb7d5a1667, type: 3}
+  - {fileID: 21300000, guid: fff6cc87d74918844aa8e60c7e24919c, type: 3}
+  - {fileID: 21300000, guid: ac42488b39a752b46b1c2e2a5e2cc323, type: 3}
+  - {fileID: 21300000, guid: b63eb9e2c6d5f9f4685a64385b0fe14d, type: 3}
+  - {fileID: 21300000, guid: daaaa5a1e428f2042ab4645a69ac1316, type: 3}
+  - {fileID: 21300000, guid: 337a2df2e4f91124b87e8c7b32384b99, type: 3}
+  - {fileID: 21300000, guid: 07cd93ff73d3b04418976a2a999ac9f5, type: 3}
+  - {fileID: 21300000, guid: 415cb2673563b874bbcc06277653eddb, type: 3}
+  - {fileID: 21300000, guid: bb5c0d3c893fa224ba735cf366542e4a, type: 3}
+  - {fileID: 21300000, guid: 63be69101c83f5e469c1d21ac22c20d3, type: 3}
+  - {fileID: 21300000, guid: 92b2b99fcc345404da30c87d5c8c6e6f, type: 3}
+  - {fileID: 21300000, guid: 87fc0c6c4ff9cd246988ee35f2c920c8, type: 3}
+  - {fileID: 21300000, guid: 587c8b57b06a30443840e8d6396443b8, type: 3}
+  - {fileID: 21300000, guid: e2e049a4c45207e46bf3085d784be2b9, type: 3}
+  - {fileID: 21300000, guid: 444484dab2ab8354d983d855704ba037, type: 3}
+  - {fileID: 21300000, guid: 215f4b864528e40419ec381b0fd5d704, type: 3}
+  - {fileID: 21300000, guid: e2e729523c466da45b6bdb6233631419, type: 3}
+  - {fileID: 21300000, guid: e6ab69cfdc3005441ba27d51b87e9af3, type: 3}
+  - {fileID: 21300000, guid: c23a91f47bdf3ed43af9edfa4edc6fbc, type: 3}
   territoryNames:
   - 1
   - 2

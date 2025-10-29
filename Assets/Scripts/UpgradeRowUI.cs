@@ -14,8 +14,8 @@ public class UpgradeRowUI : MonoBehaviour
     public bool Claimed = false;
     public void Bind(string name, int level, int price)
     {
-        //nameTxt.text = name;
-        //Debug.Log($"Binding UpgradeRowUI: {name}, Level: {level}, Price: {price}");
+        nameTxt.text = name;
+        Debug.Log($"Binding UpgradeRowUI: {name}, Level: {level}, Price: {price}");
         if (levelTxt) levelTxt.text = $"Lv {level}";
         priceTxt.text = price.ToString();
     }
