@@ -31,7 +31,7 @@ public class SoundSwitcher : MonoBehaviour
         // Right click: next sound
         if (Input.GetMouseButtonDown(1))
         {
-            NextClip();
+            //NextClip();
         }
 
         // Left click: play if not already playing (no restart spam)

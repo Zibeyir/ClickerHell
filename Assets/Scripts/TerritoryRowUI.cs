@@ -16,7 +16,7 @@ public class TerritoryRowUI : MonoBehaviour
 
     public void Bind(string name, int requiredPower, bool unlocked, bool unlockedOverlay)
     {
-        Debug.Log($"Binding TerritoryRowUI: {name}, Required Power: {requiredPower}, Unlocked: {unlocked}");
+        //Debug.Log($"Binding TerritoryRowUI: {name}, Required Power: {requiredPower}, Unlocked: {unlocked}");
         //if (upgradeRowUI.Claimed) coinImage.sprite = coinSprite;
         if (!unlocked) {
             nameTxt.text = name;

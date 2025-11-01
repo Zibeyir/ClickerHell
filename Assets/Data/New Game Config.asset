@@ -93,23 +93,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e2e729523c466da45b6bdb6233631419, type: 3}
   - {fileID: 21300000, guid: e6ab69cfdc3005441ba27d51b87e9af3, type: 3}
   - {fileID: 21300000, guid: c23a91f47bdf3ed43af9edfa4edc6fbc, type: 3}
-  territoryNames:
-  - 1
-  - 2
-  - 3
-  - 4
-  - 5
-  - 5
-  - 5
-  - 5
-  - 5
-  - 5
-  - 5
-  - 5
-  - 5
-  - 5
-  - 5
-  generatorTiers: 15
+  territoryNames: []
+  generatorTiers: 26
   generatorNames: []
   genTierBaseCost: 30
   genTierCostGrowth: 5

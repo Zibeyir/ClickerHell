@@ -76,7 +76,8 @@ public class EvolutionClickerManager : MonoBehaviour
     int energyUpgradeLevel;  // Energy += 1 * (1.10^L) * Mult
     public static int clickPowerLevel;     // ClickValue = 1 + L (virtual clicks)
     int VirtualClicks => 1 + clickPowerLevel;
-    class SoldierRuntime
+    [Serializable]
+    public class SoldierRuntime
     {
         public int count;
         public int upgradeLevel;  // reduces required clicks by 5% each level
@@ -85,7 +86,7 @@ public class EvolutionClickerManager : MonoBehaviour
         public float baseClicks;
         public SoldierRowUI ui;
     }
-    List<SoldierRuntime> soldiers = new();
+    public List<SoldierRuntime> soldiers = new();
 
     [Serializable]
     public class TerritoryRuntime
@@ -146,8 +147,10 @@ public class EvolutionClickerManager : MonoBehaviour
     // Required power for territory i
     int TerritoryRequiredPower(int i)
     {
-        return SoldierPower(i) * TargetStack(i);
+        int soldierIndex = Mathf.Min(i, soldiers.Count - 1);
+        return SoldierPower(soldierIndex) * TargetStack(i);
     }
+
     void InitState()
     {
         // Load basic currencies/upgrades
@@ -466,12 +469,12 @@ public class EvolutionClickerManager : MonoBehaviour
     {
         // i = evolution order in config.soldiers
         if (i <= 0) return 0;
-        return Mathf.RoundToInt(100f * Mathf.Pow(2.2f, i - 1));
+        return Mathf.Abs(Mathf.RoundToInt(100f * Mathf.Pow(2.2f, i - 1)));
     }
     int GetSoldierUpgradeCost(int i)
     {
         int lvl = soldiers[i].upgradeLevel;
-        return Mathf.RoundToInt(50f * Mathf.Pow(1.55f, lvl));
+        return Mathf.Abs(Mathf.RoundToInt(50f * Mathf.Pow(1.55f, lvl)));
     }
     void UnlockSoldier(int i)
     {
@@ -563,7 +566,7 @@ public class EvolutionClickerManager : MonoBehaviour
         int total = 0;
         for (int i = 0; i < soldiers.Count; i++)
             total += soldiers[i].count * SoldierPower(i);
-        return total;
+        return Mathf.Abs(total);
     }
 
     // Consume soldiers totaling targetPower (exact if possible; else minimal overshoot)
@@ -777,6 +780,7 @@ public class EvolutionClickerManager : MonoBehaviour
           rt.unlocked ? upCost : unlockCost, rt.unlocked);
 
             // Interactable only if player has enough currency
+            Debug.Log("Soldier RefleshUI " + rt.unlocked + " "+energy+" "+unlockCost);
             if (!rt.unlocked)
                 ui.UpgradeCase(energy >= unlockCost);
             else
@@ -820,6 +824,21 @@ public class EvolutionClickerManager : MonoBehaviour
             row.Bind(name, gens.tiers[i].count, (int)Math.Ceiling(next));
             row.buyBtn.interactable = gens.CanBuy(i, gold);
         }
+    }
+    string FormatNumber(double value)
+    {
+        value = Math.Floor(value);
+
+        if (value >= 1_000_000_000_000)
+            return (value / 1_000_000_000_000d).ToString("0.##") + "T";
+        if (value >= 1_000_000_000)
+            return (value / 1_000_000_000d).ToString("0.##") + "B";
+        if (value >= 1_000_000)
+            return (value / 1_000_000d).ToString("0.##") + "M";
+        if (value >= 1_000)
+            return (value / 1_000d).ToString("0.##") + "K";
+
+        return value.ToString("0");
     }
 
     Sprite FindIcon(UpgradeType type)

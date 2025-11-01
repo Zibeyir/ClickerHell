@@ -67,6 +67,7 @@ public class SoldierRowUI : MonoBehaviour
         mainBtn.interactable = isUpgrade;
         if (isUpgrade)
         {
+            Debug.Log("SoldierRowUI: Upgrade available");
             // Locked → button acts as Unlock
             if (lockedOverlay) lockedOverlay.alpha = 1f;
         }
