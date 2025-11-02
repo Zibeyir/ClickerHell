@@ -33,7 +33,7 @@ public class SoldierRowUI : MonoBehaviour
     //public bool startsUnlocked;               // true for Caveman
     //public int index;      
     // Called by manager every refresh
-    public void Bind( Sprite sprite, int _count, float progress01, int price, bool unlocked)
+    public void Bind( Sprite sprite, int _count, float progress01, string price, bool unlocked, bool energyBool)
     {
         icon.sprite = sprite;
         countTxt.text = $"x{_count}";
@@ -58,7 +58,7 @@ public class SoldierRowUI : MonoBehaviour
 
             // Unlocked → button acts as Upgrade
             mainPriceTxt.text = $"{price}";
-            if (lockedOverlay) lockedOverlayUnlock.alpha = EvolutionClickerManager.energy > price ? .7f : .4f;
+            if (lockedOverlay) lockedOverlayUnlock.alpha = !energyBool ? .7f : .4f;
             if (UnlockImage) UnlockImage.sprite = UnlockIcon;
         }
     }
@@ -67,7 +67,7 @@ public class SoldierRowUI : MonoBehaviour
         mainBtn.interactable = isUpgrade;
         if (isUpgrade)
         {
-            Debug.Log("SoldierRowUI: Upgrade available");
+            //Debug.Log("SoldierRowUI: Upgrade available");
             // Locked → button acts as Unlock
             if (lockedOverlay) lockedOverlay.alpha = 1f;
         }

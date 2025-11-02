@@ -12,10 +12,10 @@ public class UpgradeRowUI : MonoBehaviour
     public UpgradeType type;
 
     public bool Claimed = false;
-    public void Bind(string name, int level, int price)
+    public void Bind(string name, int level, string price)
     {
         nameTxt.text = name;
-        Debug.Log($"Binding UpgradeRowUI: {name}, Level: {level}, Price: {price}");
+        //Debug.Log($"Binding UpgradeRowUI: {name}, Level: {level}, Price: {price}");
         if (levelTxt) levelTxt.text = $"Lv {level}";
         priceTxt.text = price.ToString();
     }

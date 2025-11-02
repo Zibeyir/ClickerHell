@@ -186,7 +186,7 @@ public class EvolutionClickerManager : MonoBehaviour
             {
                 name = " ",
                 index = i,
-                requiredPower = req,
+                requiredPower = Math.Abs(req),
                 claimed = PlayerPrefs.GetInt($"t_claim_{i}", 0) == 1
             });
         }
@@ -243,6 +243,8 @@ public class EvolutionClickerManager : MonoBehaviour
         upgradeRowGoldPrefab.buyBtn.onClick.AddListener(() =>
         {
             BuyUpgrade(UpgradeType.Gold);
+            SoundSwitcher.Instance.PlayIfIdle(SoundType.CaptureSound);
+
         });
 
         // Energy Multiplier row
@@ -251,6 +253,8 @@ public class EvolutionClickerManager : MonoBehaviour
         upgradeRowEnergyPrefab.buyBtn.onClick.AddListener(() =>
         {
             BuyUpgrade(UpgradeType.Energy);
+            SoundSwitcher.Instance.PlayIfIdle(SoundType.CaptureSound);
+
         });
     }
 
@@ -271,7 +275,12 @@ public class EvolutionClickerManager : MonoBehaviour
                 if (!soldiers[idx].unlocked)
                     UnlockSoldier(idx);
                 else
+                {
                     BuySoldierUpgrade(idx);
+                    SoundSwitcher.Instance.PlayIfIdle(SoundType.MainSound);
+                }
+                    
+
             });
 
             soldiers[i].ui = ui;
@@ -332,11 +341,10 @@ public class EvolutionClickerManager : MonoBehaviour
         return config.baseEnergy * mult * clickMultiplier;
     }
 
-    int RequiredClicksFor(int soldierIndex)
+    int RequiredClicksFor(SoldierRuntime s)
     {
-        var def = soldiers[soldierIndex];
-        double mult = Math.Pow(0.95, soldiers[soldierIndex].upgradeLevel);
-        double req = soldierRowPrefab.baseClicks * mult;
+        double mult = Math.Pow(0.95, s.upgradeLevel);
+        double req = Math.Abs(soldierRowPrefab.baseClicks * mult);
         return Mathf.Max(1, Mathf.RoundToInt((float)req));
     }
 
@@ -353,8 +361,9 @@ public class EvolutionClickerManager : MonoBehaviour
         {
             var rt = soldiers[i];
             if (!rt.unlocked) continue;
+            var s = soldiers[i];
 
-            int req = RequiredClicksFor(i);
+            int req = RequiredClicksFor(s);
             rt.progress += virtualClicks;
 
             while (rt.progress >= req)
@@ -367,6 +376,8 @@ public class EvolutionClickerManager : MonoBehaviour
         UpdateStageSprite();
         RefreshAllUI(false);
         Save();
+        SoundSwitcher.Instance.PlayIfIdle(SoundType.MainSound);
+
     }
 
     int GoldGainPerTapInt()
@@ -456,6 +467,8 @@ public class EvolutionClickerManager : MonoBehaviour
         int cost = GetClickUpgradeCost();
         if (gold >= cost)
         {
+            SoundSwitcher.Instance.PlayIfIdle(SoundType.CaptureSound);
+
             gold -= cost;
             clickPowerLevel++;
             RefreshAllUI(false);
@@ -487,6 +500,8 @@ public class EvolutionClickerManager : MonoBehaviour
             UpdateStageSprite();
             RefreshAllUI(false);
             Save();
+            SoundSwitcher.Instance.PlayIfIdle(SoundType.CaptureSound);
+
         }
     }
     void GrantTerritoryRewards(int territoryIndex, int requiredPowerJustClaimed)
@@ -505,6 +520,7 @@ public class EvolutionClickerManager : MonoBehaviour
             double e = rewardEnergyBase * Math.Pow(rewardEnergyGrowth, territoryIndex);
             energy += Math.Floor(e);
         }
+        SoundSwitcher.Instance.PlayIfIdle(SoundType.CaptureSound);
 
         // --- SOLDIER REFUND: give back ~30% of the requirement as units ---
         // Convert requiredPower to an approximate unit count at your strongest unlocked tier
@@ -535,17 +551,14 @@ public class EvolutionClickerManager : MonoBehaviour
         // Soldiers UI shows new counts
         for (int i = 0; i < soldiers.Count; i++)
         {
-            var rt = soldiers[i];
-            if (rt.ui)
-            {
-                int req = RequiredClicksFor(i);
-                float p01 = req > 0 ? (rt.progress / req) : 1f;
-                int upCost = Mathf.RoundToInt(50f * Mathf.Pow(1.8f, rt.upgradeLevel));
-                Debug.Log("Unlock RefleshUI " + i);
-                Debug.Log("Unlock RefleshUI");
-
-                rt.ui.Bind(config.soldierIcons[i], rt.count, p01, upCost, rt.unlocked);
-            }
+            var s = soldiers[i];
+            if (!s.ui) continue;
+            double upCost = Mathf.Abs(Mathf.RoundToInt(50f * Mathf.Pow(1.8f, s.upgradeLevel)));
+            int unlockCost = (int)Math.Min(int.MaxValue,
+                Math.Max(0, Math.Round(100.0 * Math.Pow(2.2, i - 1))));
+            float p01 = RequiredClicksFor(s) > 0 ? s.progress / RequiredClicksFor(s) : 1f;
+            s.ui.Bind(config.soldierIcons[i], s.count, p01, FormatNumber(s.unlocked ? upCost : unlockCost), s.unlocked, (s.unlocked ? upCost : unlockCost) > energy);
+            s.ui.UpgradeCase(s.unlocked ? gold >= upCost : energy >= unlockCost);
         }
     }
 
@@ -743,19 +756,19 @@ public class EvolutionClickerManager : MonoBehaviour
 
         if (upgradeRowGoldPrefab)
         {
-            upgradeRowGoldPrefab.Bind("Gold Multiplier", goldUpgradeLevel, GetGoldUpgradeCost());
+            upgradeRowGoldPrefab.Bind("Gold Multiplier", goldUpgradeLevel, FormatNumber(GetGoldUpgradeCost()));
             upgradeRowGoldPrefab.buyBtn.interactable = gold >= GetGoldUpgradeCost();
         }
         if (upgradeRowEnergyPrefab)
         {
-            upgradeRowEnergyPrefab.Bind("Energy Multiplier", energyUpgradeLevel, GetEnergyUpgradeCost());
+            upgradeRowEnergyPrefab.Bind("Energy Multiplier", energyUpgradeLevel, FormatNumber(GetEnergyUpgradeCost()));
             upgradeRowEnergyPrefab.buyBtn.interactable = gold >= GetEnergyUpgradeCost(); // switch to energy if desired
         }
 
         // Click Power button
         if (clickPowerButton)
         {
-           // var txt = clickPowerButton.GetComponentInChildren<TextMeshProUGUI>();
+            // var txt = clickPowerButton.GetComponentInChildren<TextMeshProUGUI>();
             ClickxTxt.text = $"Click Power (x{1 + clickPowerLevel})";
             ClickCoinTxt.text = $"{GetClickUpgradeCost()}";
             //if (txt) txt.text = $"Click Power (x{1 + clickPowerLevel})\nCost {GetClickUpgradeCost()}";
@@ -765,33 +778,21 @@ public class EvolutionClickerManager : MonoBehaviour
         // Soldiers
         for (int i = 0; i < soldiers.Count; i++)
         {
-            var img = config.soldierIcons[i];
-
-            var rt = soldiers[i];
-            var ui = rt.ui;
-            if (!ui) continue;
-
-            int req = RequiredClicksFor(i);
-            float p01 = req > 0 ? (rt.progress / req) : 1f;
-            int upCost = Mathf.RoundToInt(50f * Mathf.Pow(1.8f, rt.upgradeLevel));
-            int unlockCost = GetSoldierUnlockCost(i);
-            Debug.Log("Unlock RefleshUI");
-            ui.Bind(img, rt.count, p01,
-          rt.unlocked ? upCost : unlockCost, rt.unlocked);
-
-            // Interactable only if player has enough currency
-            Debug.Log("Soldier RefleshUI " + rt.unlocked + " "+energy+" "+unlockCost);
-            if (!rt.unlocked)
-                ui.UpgradeCase(energy >= unlockCost);
-            else
-                ui.UpgradeCase(gold >= upCost);
+            var s = soldiers[i];
+            if (!s.ui) continue;
+            double upCost = Mathf.Abs(Mathf.RoundToInt(50f * Mathf.Pow(1.8f, s.upgradeLevel)));
+            int unlockCost = (int)Math.Min(int.MaxValue,
+                Math.Max(0, Math.Round(100.0 * Math.Pow(2.2, i - 1))));
+            float p01 = RequiredClicksFor(s) > 0 ? s.progress / RequiredClicksFor(s) : 1f;
+            s.ui.Bind(config.soldierIcons[i], s.count, p01, FormatNumber(s.unlocked ? upCost : unlockCost), s.unlocked, (s.unlocked ? upCost : unlockCost) > energy);
+            s.ui.UpgradeCase(s.unlocked ? gold >= upCost : energy >= unlockCost);
         }
 
         // Territories
         for (int i = 0; i < territories.Count; i++)
         {
             var t = territories[i];
-            t.ui.Bind(t.name, t.requiredPower, t.claimed, !t.claimed && ComputeTotalPower() >= t.requiredPower);
+            t.ui.Bind(t.name, FormatNumber(t.requiredPower), t.claimed, !t.claimed && ComputeTotalPower() >= t.requiredPower);
             t.ui.claimBtn.interactable = !t.claimed && ComputeTotalPower() >= t.requiredPower;
             t.ui.upgradeRowUI.Claimed = t.claimed;
             //t.ui.claimBtn.interactable = true;
@@ -820,8 +821,8 @@ public class EvolutionClickerManager : MonoBehaviour
             double next = gens.NextCost(i);     // price for next unit
 
             string name = $"(+" + rate.ToString("0.##") + "/s)";
-            Debug.Log("Upgrade Coin " + name);
-            row.Bind(name, gens.tiers[i].count, (int)Math.Ceiling(next));
+            //Debug.Log("Upgrade Coin " + name);
+            row.Bind(name, gens.tiers[i].count, FormatNumber(next));
             row.buyBtn.interactable = gens.CanBuy(i, gold);
         }
     }

@@ -1543,6 +1543,7 @@ MonoBehaviour:
   rewardEnergyBase: 0
   rewardEnergyGrowth: 1.5
   gold: 0
+  soldiers: []
   territories: []
   gens:
     tiers: []
@@ -17359,8 +17360,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clips:
   - {fileID: 8300000, guid: 854db8f6910124543819b9fef5046dc0, type: 3}
-  volume: 0.62
+  volume: 0.249
   loop: 0
+  mainSoundClip: {fileID: 8300000, guid: 854db8f6910124543819b9fef5046dc0, type: 3}
+  captureSoundClip: {fileID: 8300000, guid: e939e99e8b3019748a367b84511f0956, type: 3}
+  clip: {fileID: 0}
 --- !u!82 &2038229886
 AudioSource:
   m_ObjectHideFlags: 0
@@ -17374,7 +17378,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.62
+  m_Volume: 0.249
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -17486,7 +17490,7 @@ AudioSource:
   m_audioClip: {fileID: 8300000, guid: 0139644330fbeb643a63a16265f13f96, type: 3}
   m_Resource: {fileID: 8300000, guid: 0139644330fbeb643a63a16265f13f96, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.2
+  m_Volume: 0.298
   m_Pitch: 1
   Loop: 1
   Mute: 0

@@ -47,14 +47,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: fbbcf6297c8e37148b961b193219786d, type: 3}
   soldiers:
   - {fileID: 11400000, guid: 23207dd4b2279124fa466aa39d70ee5d, type: 2}
-  - {fileID: 11400000, guid: 341561d4e61c17747906c41929db166b, type: 2}
-  - {fileID: 11400000, guid: ffd394e79d0402f41a0b10cee8059ddb, type: 2}
-  - {fileID: 11400000, guid: a93e9853ebc48d94f85d6d0549082b30, type: 2}
-  - {fileID: 11400000, guid: ac308dda2dd9f6e42b218324cf521710, type: 2}
-  - {fileID: 11400000, guid: 923b2cb570ca2804e9126ff4bef4b4ab, type: 2}
-  - {fileID: 11400000, guid: c39c40ade868ee04587e32e1f9dd616b, type: 2}
-  - {fileID: 11400000, guid: 4766f10465cd2fc47828403f427cab48, type: 2}
-  - {fileID: 11400000, guid: 438bc93e2226f5f45a81aff9b2a6d534, type: 2}
   upgrades:
   - {fileID: 11400000, guid: b070ed7c38d15b341810adf79772c5f3, type: 2}
   - {fileID: 11400000, guid: 2e0c875f7d9b0214f9f24de866d3f283, type: 2}

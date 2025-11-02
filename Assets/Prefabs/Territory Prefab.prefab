@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 1194557774415957438}
   - component: {fileID: 6391553183443274875}
   - component: {fileID: 2982727774726024436}
+  - component: {fileID: 4691631014951776623}
   m_Layer: 5
   m_Name: WarIcon
   m_TagString: Untagged
@@ -152,6 +153,28 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!95 &4691631014951776623
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3346503805853017818}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: efbee39fe4e732545b7ac3f99516f6d6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3905198378918610527
 GameObject:
   m_ObjectHideFlags: 0
@@ -757,7 +780,7 @@ MonoBehaviour:
   lockedOverlay: {fileID: 6049066251658328064}
   coinImage: {fileID: 7922960089944798595}
   coinSprite: {fileID: 21300000, guid: f987e839acbf0486983570fc57ac4e72, type: 3}
-  capturedSprite: {fileID: 3346503805853017818}
+  capturedSprite: {fileID: 4691631014951776623}
 --- !u!114 &8880738866670318342
 MonoBehaviour:
   m_ObjectHideFlags: 0

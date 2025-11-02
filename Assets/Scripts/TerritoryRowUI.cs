@@ -12,9 +12,9 @@ public class TerritoryRowUI : MonoBehaviour
     public CanvasGroup lockedOverlay; // optional: for fade-in/out effect
     public Image coinImage;
     public Sprite coinSprite;
-    public GameObject capturedSprite;
+    public Animator capturedSprite;
 
-    public void Bind(string name, int requiredPower, bool unlocked, bool unlockedOverlay)
+    public void Bind(string name, string requiredPower, bool unlocked, bool unlockedOverlay)
     {
         //Debug.Log($"Binding TerritoryRowUI: {name}, Required Power: {requiredPower}, Unlocked: {unlocked}");
         //if (upgradeRowUI.Claimed) coinImage.sprite = coinSprite;
@@ -27,8 +27,9 @@ public class TerritoryRowUI : MonoBehaviour
         else
         {
             nameTxt.text = "Captured";
-
-            capturedSprite.SetActive(false);
+            capturedSprite.SetInteger("CaptureInt", 2);
+            //Debug.Log("Territory captured animation played.");
+            //capturedSprite.SetActive(false);
             coinImage.sprite = coinSprite;
         }
         //Debug.Log($"Binding TerritoryRowUI: {name}, Required Power: {requiredPower}, Unlocked: {unlocked}");

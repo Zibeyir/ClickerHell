@@ -19,16 +19,21 @@ public class MapCities : MonoBehaviour
     public void OpenMap()
     {
         gameObject.SetActive(true);
+        SoundSwitcher.Instance.PlayIfIdle(SoundType.MainSound);
+
     }
 
     public void WorldMapButton()
     {
-        for(int i = 0; i < evolutionClickerManager.territories.Count; i++)
+
+        for (int i = 0; i < evolutionClickerManager.territories.Count; i++)
         {
-            Debug.Log("City " + i + " claimed: " + evolutionClickerManager.territories[i].claimed);
+            //Debug.Log("City " + i + " claimed: " + evolutionClickerManager.territories[i].claimed);
             //if (evolutionClickerManager.territories[i].claimed)
             cities[i].alpha = evolutionClickerManager.territories[i].claimed ? 1f : .5f;
            
         }
+        SoundSwitcher.Instance.PlayIfIdle(SoundType.MainSound);
+
     }
 }

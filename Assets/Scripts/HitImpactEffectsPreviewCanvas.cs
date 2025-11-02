@@ -16,7 +16,7 @@ public class HitImpactEffectsPreviewCanvas : MonoBehaviour
     public List<GameObject> effectPrefabs;
     public int hitIndex;
     public float lastSpawnTime;
-
+    int nextIndex=0;  
     void Start()
     {
         if (mainCamera == null)
@@ -30,10 +30,10 @@ public class HitImpactEffectsPreviewCanvas : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
-            PreviousHit();
-        else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
-            NextHit();
+        //if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
+        //    PreviousHit();
+        //else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
+        //    NextHit();
 
         //if (Input.GetMouseButtonDown(0))
         //{
@@ -75,7 +75,7 @@ public class HitImpactEffectsPreviewCanvas : MonoBehaviour
     public void NextHit()
     {
         hitIndex = (hitIndex + 1) % effectPools.Count;
-        Debug.Log($"Selected Effect Index: {hitIndex}");
+        //Debug.Log($"Selected Effect Index: {hitIndex}");
     }
 
     public void PreviousHit()
@@ -84,12 +84,18 @@ public class HitImpactEffectsPreviewCanvas : MonoBehaviour
         if (hitIndex < 0)
             hitIndex = effectPools.Count - 1;
 
-        Debug.Log($"Selected Effect Index: {hitIndex}");
+        //Debug.Log($"Selected Effect Index: {hitIndex}");
     }
 
     public void SpawnFromButton()
     {
         SpawnFromScreenPoint(Input.mousePosition);
+        nextIndex++;
+        if (nextIndex >= 20)
+        {
+            nextIndex = 0;
+            NextHit();
+        }
     }
 
     private void SpawnFromScreenPoint(Vector3 screenPos)

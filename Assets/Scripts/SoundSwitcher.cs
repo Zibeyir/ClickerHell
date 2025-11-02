@@ -4,6 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public class SoundSwitcher : MonoBehaviour
 {
+    public static SoundSwitcher Instance;
     [Header("Clips to cycle through (drag here)")]
     public List<AudioClip> clips = new List<AudioClip>();
 
@@ -11,11 +12,25 @@ public class SoundSwitcher : MonoBehaviour
     [Range(0f, 1f)] public float volume = 1f;
     public bool loop = false; // istəsən aktiv et
 
+    [Header("Settings")]
+    [SerializeField] AudioClip mainSoundClip;
+    [SerializeField] AudioClip captureSoundClip;
+    [SerializeField] AudioClip clip;
+
     private AudioSource _as;
     private int _index = 0;
 
     void Awake()
     {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
         _as = GetComponent<AudioSource>();
         _as.playOnAwake = false;
         _as.loop = loop;
@@ -37,7 +52,7 @@ public class SoundSwitcher : MonoBehaviour
         // Left click: play if not already playing (no restart spam)
         if (Input.GetMouseButtonDown(0))
         {
-            PlayIfIdle();
+            //PlayIfIdle();
         }
     }
 
@@ -52,13 +67,24 @@ public class SoundSwitcher : MonoBehaviour
         _as.volume = volume;
     }
 
-    void PlayIfIdle()
+    public void PlayIfIdle(SoundType soundType)
     {
-        if (!_as.isPlaying && _as.clip != null)
+        switch (soundType)
         {
-            _as.Play();            // restart etmir, yalnız boşdursa başlayır
+            case SoundType.MainSound:
+                clip = mainSoundClip;
+                break;
+            case SoundType.CaptureSound:
+                clip = captureSoundClip;
+                break;
+            default:
+                clip = null;
+                break;
         }
-        // Əks halda heç nə etmirik: spam klik səsi kəsməyəcək.
+        if (_as.clip != null)
+        {
+            _as.PlayOneShot(clip);            // restart etmir, yalnız boşdursa başlayır
+        }
     }
 
     // İstəsən editor dəyişiklikləri anında tətbiq olunsun
@@ -71,4 +97,9 @@ public class SoundSwitcher : MonoBehaviour
             _as.volume = volume;
         }
     }
+}
+public enum SoundType
+{
+    MainSound,
+    CaptureSound
 }
