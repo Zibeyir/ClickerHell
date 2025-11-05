@@ -135,6 +135,15 @@ public class EvolutionClickerManager : MonoBehaviour
             RefreshTopBars();
             RefreshGeneratorsUI(); // prices / interactable
         }
+        if (Input.GetKeyDown(KeyCode.Z))
+        {
+            UnlockNextSoldier();
+        }
+
+        if (Input.GetKeyDown(KeyCode.X))
+        {
+            UnlockNextTerritory();
+        }
     }
 
     // ================== Init / Save ==================
@@ -826,6 +835,39 @@ public class EvolutionClickerManager : MonoBehaviour
             row.buyBtn.interactable = gens.CanBuy(i, gold);
         }
     }
+    void UnlockNextSoldier()
+    {
+        for (int i = 0; i < soldiers.Count; i++)
+        {
+            if (!soldiers[i].unlocked)
+            {
+                soldiers[i].unlocked = true;
+                energy += 100; // kiçik bonus
+                UpdateStageSprite();
+                RefreshAllUI(false);
+                Save();
+                Debug.Log($"Unlocked Soldier {i}");
+                break;
+            }
+        }
+    }
+
+    void UnlockNextTerritory()
+    {
+        for (int i = 0; i < territories.Count; i++)
+        {
+            if (!territories[i].claimed)
+            {
+                territories[i].claimed = true;
+                GrantTerritoryRewards(i, territories[i].requiredPower);
+                RefreshAllUI(false);
+                Save();
+                Debug.Log($"Claimed Territory {i}");
+                break;
+            }
+        }
+    }
+
     string FormatNumber(double value)
     {
         value = Math.Floor(value);
